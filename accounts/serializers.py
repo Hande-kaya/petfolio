@@ -13,6 +13,10 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         password = validated_data.pop('password')
         user = User(**validated_data)
+<<<<<<< HEAD
         user.set_password(password)  # hash the password
+=======
+        user.set_password(password)  # hashes password
+>>>>>>> b81eb5c50b593d6948c5e8aea29f2d65d6811bf6
         user.save()
         return user

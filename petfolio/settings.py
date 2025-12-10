@@ -1,4 +1,5 @@
 from pathlib import Path
+<<<<<<< HEAD
 from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -111,6 +112,15 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # DRF + JWT configuration
+=======
+from datetime import timedelta  # if you added this for SIMPLE_JWT
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DEBUG = True
+ALLOWED_HOSTS = []
+
+>>>>>>> b81eb5c50b593d6948c5e8aea29f2d65d6811bf6
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
@@ -124,3 +134,28 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
 }
+<<<<<<< HEAD
+=======
+
+INSTALLED_APPS = [
+    # default django apps...
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    # third-party
+    'rest_framework',
+    'rest_framework_simplejwt',
+
+    # local apps
+    'accounts',
+    'pets',
+    'clinics',
+]
+
+SECRET_KEY = 'django-insecure-petfolio-1234567890-super-secret-key'
+
+>>>>>>> b81eb5c50b593d6948c5e8aea29f2d65d6811bf6
