@@ -19,6 +19,6 @@ class PetSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'created_at']
 
     def create(self, validated_data):
-        # owner will be current user (request.user), not from JSON
+        # Owner will be set from the authenticated user
         user = self.context['request'].user
         return Pet.objects.create(owner=user, **validated_data)

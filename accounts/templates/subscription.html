@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+
+{% block title %}Subscription - Petfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .subscription-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .subscription-header h1 {
+        color: #1f2937;
+        margin-bottom: 10px;
+    }
+
+    .current-plan {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .current-plan h2 {
+        margin-bottom: 10px;
+        font-size: 32px;
+    }
+
+    .current-plan .tier-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .plan-card {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 30px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .plan-card.current {
+        border-color: #667eea;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+    }
+
+    .plan-card.recommended {
+        border-color: #f59e0b;
+    }
+
+    .recommended-badge {
+        position: absolute;
+        top: -15px;
+        right: 20px;
+        background: #f59e0b;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .current-badge {
+        position: absolute;
+        top: -15px;
+        right: 20px;
+        background: #667eea;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .plan-icon {
+        font-size: 48px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .plan-name {
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 10px;
+        color: #1f2937;
+    }
+
+    .plan-price {
+        font-size: 32px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #667eea;
+    }
+
+    .plan-price small {
+        font-size: 14px;
+        color: #6b7280;
+    }
+
+    .plan-features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 30px;
+    }
+
+    .plan-features li {
+        padding: 10px 0;
+        border-bottom: 1px solid #f3f4f6;
+        color: #374151;
+    }
+
+    .plan-features li:last-child {
+        border-bottom: none;
+    }
+
+    .plan-features li::before {
+        content: "✓ ";
+        color: #10b981;
+        font-weight: bold;
+        margin-right: 8px;
+    }
+
+    .plan-action {
+        text-align: center;
+    }
+
+    .btn-upgrade {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .btn-cancel {
+        background: #ef4444;
+        color: white;
+        margin-top: 20px;
+    }
+
+    .btn-cancel:hover {
+        background: #dc2626;
+    }
+
+    .btn-disabled {
+        background: #d1d5db;
+        color: #6b7280;
+        cursor: not-allowed;
+    }
+
+    .btn-disabled:hover {
+        background: #d1d5db;
+    }
+
+    .cancel-section {
+        text-align: center;
+        margin-top: 40px;
+        padding: 30px;
+        background: #fef2f2;
+        border-radius: 12px;
+        border-left: 4px solid #ef4444;
+    }
+
+    .cancel-section h3 {
+        color: #991b1b;
+        margin-bottom: 15px;
+    }
+
+    .cancel-section p {
+        color: #7f1d1d;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="subscription-header">
+    <h1>Subscription Plans</h1>
+    <p>Choose the plan that's right for you and your pets</p>
+</div>
+
+<div class="current-plan">
+    <div class="tier-icon">{{ subscription.tier_icon }}</div>
+    <h2>You're on the {{ subscription.get_tier_display }} Plan</h2>
+    {% if subscription.tier == 'free' %}
+    <p>Upgrade to unlock premium features!</p>
+    {% else %}
+    <p>Thank you for being a {{ subscription.get_tier_display }} member!</p>
+    {% endif %}
+</div>
+
+<div class="plans-grid">
+    <!-- Free Plan -->
+    <div class="plan-card {% if current_tier == 'free' %}current{% endif %}">
+        {% if current_tier == 'free' %}
+        <div class="current-badge">Current Plan</div>
+        {% endif %}
+        <div class="plan-icon">{{ tiers.free.icon }}</div>
+        <div class="plan-name">{{ tiers.free.name }}</div>
+        <div class="plan-price">{{ tiers.free.price }}</div>
+        <ul class="plan-features">
+            {% for feature in tiers.free.features %}
+            <li>{{ feature }}</li>
+            {% endfor %}
+        </ul>
+        <div class="plan-action">
+            {% if current_tier == 'free' %}
+            <button class="btn btn-secondary btn-upgrade btn-disabled" disabled>Current Plan</button>
+            {% else %}
+            <button class="btn btn-secondary btn-upgrade btn-disabled" disabled>Downgrade Not Available</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Plus Plan -->
+    <div class="plan-card recommended {% if current_tier == 'plus' %}current{% endif %}">
+        {% if current_tier != 'plus' %}
+        <div class="recommended-badge">Recommended</div>
+        {% else %}
+        <div class="current-badge">Current Plan</div>
+        {% endif %}
+        <div class="plan-icon">{{ tiers.plus.icon }}</div>
+        <div class="plan-name">{{ tiers.plus.name }}</div>
+        <div class="plan-price">{{ tiers.plus.price }}</div>
+        <ul class="plan-features">
+            {% for feature in tiers.plus.features %}
+            <li>{{ feature }}</li>
+            {% endfor %}
+        </ul>
+        <div class="plan-action">
+            {% if current_tier == 'free' %}
+            <form method="POST" action="{% url 'upgrade_subscription' 'plus' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-upgrade">Upgrade to Plus</button>
+            </form>
+            {% elif current_tier == 'plus' %}
+            <button class="btn btn-secondary btn-upgrade btn-disabled" disabled>Current Plan</button>
+            {% else %}
+            <button class="btn btn-secondary btn-upgrade btn-disabled" disabled>Lower Tier</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Premium Plan -->
+    <div class="plan-card {% if current_tier == 'premium' %}current{% endif %}">
+        {% if current_tier == 'premium' %}
+        <div class="current-badge">Current Plan</div>
+        {% endif %}
+        <div class="plan-icon">{{ tiers.premium.icon }}</div>
+        <div class="plan-name">{{ tiers.premium.name }}</div>
+        <div class="plan-price">{{ tiers.premium.price }}</div>
+        <ul class="plan-features">
+            {% for feature in tiers.premium.features %}
+            <li>{{ feature }}</li>
+            {% endfor %}
+        </ul>
+        <div class="plan-action">
+            {% if current_tier == 'premium' %}
+            <button class="btn btn-secondary btn-upgrade btn-disabled" disabled>Current Plan</button>
+            {% elif current_tier == 'plus' %}
+            <form method="POST" action="{% url 'upgrade_subscription' 'premium' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-upgrade">Upgrade to Premium</button>
+            </form>
+            {% else %}
+            <form method="POST" action="{% url 'upgrade_subscription' 'premium' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-upgrade">Upgrade to Premium</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if current_tier != 'free' %}
+<div class="cancel-section">
+    <h3>⚠️ Cancel Subscription</h3>
+    <p>Cancelling will downgrade you to the Free plan. You'll lose access to premium features.</p>
+    <form method="POST" action="{% url 'cancel_subscription' %}" onsubmit="return confirm('Are you sure you want to cancel your subscription? You will lose access to premium features.');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-cancel">Cancel My Subscription</button>
+    </form>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -9,7 +9,7 @@ class PetListCreateView(generics.ListCreateAPIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        # only current user's pets
+        # Only return pets belonging to the current user
         return Pet.objects.filter(owner=self.request.user).order_by('-created_at')
 
 
@@ -18,5 +18,5 @@ class PetDetailView(generics.RetrieveUpdateDestroyAPIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        # again, only allow user to access their own pets
+        # Only allow users to access their own pets
         return Pet.objects.filter(owner=self.request.user)
