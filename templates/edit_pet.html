@@ -86,6 +86,90 @@
         margin: 0;
         cursor: pointer;
     }
+
+    /* Current photo preview */
+    .current-photo-preview {
+        width: 100%;
+        max-width: 300px;
+        height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .current-photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .current-photo-preview .no-photo {
+        font-size: 64px;
+    }
+
+    .file-upload-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .file-upload-label {
+        display: block;
+        padding: 12px;
+        background: white;
+        border: 2px dashed #d1d5db;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .file-upload-label:hover {
+        border-color: #667eea;
+        background: #f9fafb;
+    }
+
+    .file-upload-label.has-file {
+        border-color: #10b981;
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    input[type="file"] {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .file-name {
+        font-size: 14px;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+
+    .photo-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .btn-remove-photo {
+        background: #ef4444;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-remove-photo:hover {
+        background: #dc2626;
+    }
 </style>
 {% endblock %}
 
@@ -97,8 +181,46 @@
     </div>
 
     <div class="edit-form">
-        <form method="POST" id="editPetForm">
+        <form method="POST" id="editPetForm" enctype="multipart/form-data">
             {% csrf_token %}
+
+            <!-- Current Photo Preview -->
+            <div class="form-group">
+                <label>Current Photo</label>
+                <div class="current-photo-preview">
+                    {% if pet.photo %}
+                        <img src="{{ pet.photo.url }}" alt="{{ pet.name }}" id="currentPhotoImg">
+                    {% else %}
+                        <span class="no-photo" id="noPhotoIcon">
+                            {% if pet.species == 'dog' %}🐕
+                            {% elif pet.species == 'cat' %}🐱
+                            {% elif pet.species == 'bird' %}🐦
+                            {% else %}🐾{% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+                <div class="photo-actions">
+                    {% if pet.photo %}
+                        <button type="button" class="btn-remove-photo" onclick="removePhoto()">
+                            Remove Photo
+                        </button>
+                    {% endif %}
+                </div>
+                <input type="hidden" id="remove_photo" name="remove_photo" value="false">
+            </div>
+
+            <!-- New Photo Upload -->
+            <div class="form-group">
+                <label>Upload New Photo (Optional)</label>
+                <div class="file-upload-wrapper">
+                    <label for="photo" class="file-upload-label" id="photoLabel">
+                        📷 Click to upload new photo
+                        <div class="file-name" id="fileName"></div>
+                    </label>
+                    <input type="file" id="photo" name="photo" accept="image/*" onchange="updateFileName(this)">
+                </div>
+            </div>
+
             <div class="form-group">
                 <label for="name">Pet Name *</label>
                 <input type="text" id="name" name="name" class="form-control" value="{{ pet.name }}" required>
@@ -121,7 +243,6 @@
                 </div>
             </div>
 
-            <!-- Mix Breed Question -->
             <div id="mixBreedQuestion" class="form-group hidden">
                 <div class="checkbox-group">
                     <input type="checkbox" id="is_mix_breed" name="is_mix_breed" onchange="handleMixBreedChange()">
@@ -129,7 +250,6 @@
                 </div>
             </div>
 
-            <!-- Custom Breed Input -->
             <div id="customBreedField" class="form-group hidden">
                 <label for="custom_breed">Enter Breed Name</label>
                 <input type="text" id="custom_breed" name="custom_breed" class="form-control" placeholder="e.g., Labrador-Poodle Mix">
@@ -164,72 +284,33 @@
 
 {% block extra_js %}
 <script>
-    // Breed options for each species
+    // File upload preview
+    function updateFileName(input) {
+        const label = document.getElementById('photoLabel');
+        const fileName = document.getElementById('fileName');
+
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            fileName.textContent = file.name;
+            label.classList.add('has-file');
+            label.innerHTML = '✓ New photo selected<div class="file-name">' + file.name + '</div>';
+        }
+    }
+
+    // Remove photo function
+    function removePhoto() {
+        if (confirm('Are you sure you want to remove this photo?')) {
+            document.getElementById('remove_photo').value = 'true';
+            const preview = document.querySelector('.current-photo-preview');
+            preview.innerHTML = '<span class="no-photo">📷</span>';
+            document.querySelector('.btn-remove-photo').style.display = 'none';
+        }
+    }
+
     const breedOptions = {
-        dog: [
-            'Labrador Retriever',
-            'German Shepherd',
-            'Golden Retriever',
-            'French Bulldog',
-            'Bulldog',
-            'Poodle',
-            'Beagle',
-            'Rottweiler',
-            'German Shorthaired Pointer',
-            'Yorkshire Terrier',
-            'Boxer',
-            'Dachshund',
-            'Siberian Husky',
-            'Great Dane',
-            'Doberman Pinscher',
-            'Shih Tzu',
-            'Chihuahua',
-            'Border Collie',
-            'Pomeranian',
-            'Corgi',
-            'Other'
-        ],
-        cat: [
-            'Persian',
-            'Maine Coon',
-            'Siamese',
-            'Ragdoll',
-            'Bengal',
-            'British Shorthair',
-            'Abyssinian',
-            'Birman',
-            'Oriental Shorthair',
-            'Sphynx',
-            'Devon Rex',
-            'American Shorthair',
-            'Scottish Fold',
-            'Russian Blue',
-            'Norwegian Forest Cat',
-            'Exotic Shorthair',
-            'Burmese',
-            'Turkish Angora',
-            'Manx',
-            'Savannah',
-            'Other'
-        ],
-        bird: [
-            'Parakeet (Budgie)',
-            'Cockatiel',
-            'African Grey Parrot',
-            'Macaw',
-            'Cockatoo',
-            'Lovebird',
-            'Conure',
-            'Canary',
-            'Finch',
-            'Parrotlet',
-            'Amazon Parrot',
-            'Quaker Parrot',
-            'Eclectus',
-            'Caique',
-            'Senegal Parrot',
-            'Other'
-        ],
+        dog: ['Labrador Retriever', 'German Shepherd', 'Golden Retriever', 'French Bulldog', 'Bulldog', 'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Yorkshire Terrier', 'Boxer', 'Dachshund', 'Siberian Husky', 'Great Dane', 'Doberman Pinscher', 'Shih Tzu', 'Chihuahua', 'Border Collie', 'Pomeranian', 'Corgi', 'Other'],
+        cat: ['Persian', 'Maine Coon', 'Siamese', 'Ragdoll', 'Bengal', 'British Shorthair', 'Abyssinian', 'Birman', 'Oriental Shorthair', 'Sphynx', 'Devon Rex', 'American Shorthair', 'Scottish Fold', 'Russian Blue', 'Norwegian Forest Cat', 'Exotic Shorthair', 'Burmese', 'Turkish Angora', 'Manx', 'Savannah', 'Other'],
+        bird: ['Parakeet (Budgie)', 'Cockatiel', 'African Grey Parrot', 'Macaw', 'Cockatoo', 'Lovebird', 'Conure', 'Canary', 'Finch', 'Parrotlet', 'Amazon Parrot', 'Quaker Parrot', 'Eclectus', 'Caique', 'Senegal Parrot', 'Other'],
         other: ['Other']
     };
 
@@ -240,11 +321,9 @@
         const breedSelect = document.getElementById('breed');
         const species = speciesSelect.value;
 
-        // Clear current options
         breedSelect.innerHTML = '<option value="">Select breed</option>';
 
         if (species && breedOptions[species]) {
-            // Add breed options for selected species
             breedOptions[species].forEach(breed => {
                 const option = document.createElement('option');
                 option.value = breed;
@@ -252,13 +331,11 @@
                 breedSelect.appendChild(option);
             });
 
-            // Try to select current breed if it exists in the list
             if (currentBreed) {
                 const breedExists = Array.from(breedSelect.options).some(opt => opt.value === currentBreed);
                 if (breedExists) {
                     breedSelect.value = currentBreed;
                 } else if (currentBreed) {
-                    // If breed doesn't exist in list, select "Other" and show custom field
                     breedSelect.value = 'Other';
                     handleBreedChange();
                     document.getElementById('is_mix_breed').checked = true;
@@ -303,7 +380,6 @@
         }
     }
 
-    // Form submission handler
     document.getElementById('editPetForm').addEventListener('submit', function(e) {
         const customBreed = document.getElementById('custom_breed').value.trim();
         const breedSelect = document.getElementById('breed');
@@ -318,7 +394,6 @@
         }
     });
 
-    // Initialize breed options on page load
     window.addEventListener('DOMContentLoaded', function() {
         updateBreedOptions();
     });

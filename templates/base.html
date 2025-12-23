@@ -41,6 +41,32 @@
             color: #667eea;
         }
 
+        .nav-and-user {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            padding: 8px 16px;
+            text-decoration: none;
+            color: #374151;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background: #f3f4f6;
+            color: #667eea;
+        }
+
         .user-info {
             display: flex;
             align-items: center;
@@ -116,6 +142,12 @@
             border-left: 4px solid #ef4444;
         }
 
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 4px solid #f59e0b;
+        }
+
         .alert-info {
             background: #dbeafe;
             color: #1e40af;
@@ -129,14 +161,24 @@
         <!-- Header -->
         <div class="header">
             <div class="logo">🐾 Petfolio</div>
-            <div class="user-info">
+            <div class="nav-and-user">
                 {% if user.is_authenticated %}
-                    <span>Hello, {{ user.first_name|default:user.username }}!</span>
-                    <a href="{% url 'profile' %}" class="btn btn-secondary">Profile</a>
-                    <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+                    <!-- Navigation Links -->
+                    <div class="nav-links">
+                        <a href="{% url 'profile' %}">🏠 Profile</a>
+                        <a href="{% url 'appointments' %}">📅 Appointments</a>
+                        <a href="{% url 'subscription' %}">⭐ Subscription</a>
+                    </div>
+                    <!-- User Info -->
+                    <div class="user-info">
+                        <span>Hello, {{ user.first_name|default:user.username }}!</span>
+                        <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+                    </div>
                 {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
-                    <a href="{% url 'register' %}" class="btn btn-secondary">Register</a>
+                    <div class="user-info">
+                        <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+                        <a href="{% url 'register' %}" class="btn btn-secondary">Register</a>
+                    </div>
                 {% endif %}
             </div>
         </div>

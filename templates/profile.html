@@ -118,10 +118,27 @@
         transform: translateY(-5px);
     }
 
-    .pet-icon {
-        font-size: 48px;
+    /* Photo styling */
+    .pet-photo-container {
+        width: 100%;
+        height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
         margin-bottom: 15px;
-        display: block;
+        background: rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pet-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pet-icon {
+        font-size: 80px;
     }
 
     .pet-name {
@@ -259,6 +276,47 @@
         margin: 0;
         cursor: pointer;
     }
+
+    /* File upload styling */
+    .file-upload-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .file-upload-label {
+        display: block;
+        padding: 12px;
+        background: white;
+        border: 2px dashed #d1d5db;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .file-upload-label:hover {
+        border-color: #667eea;
+        background: #f9fafb;
+    }
+
+    .file-upload-label.has-file {
+        border-color: #10b981;
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    input[type="file"] {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .file-name {
+        font-size: 14px;
+        color: #6b7280;
+        margin-top: 5px;
+    }
 </style>
 {% endblock %}
 
@@ -296,8 +354,21 @@
 
 <div class="add-pet-form">
     <h3 style="margin-bottom: 20px; color: #1f2937;">➕ Add New Pet</h3>
-    <form method="POST" action="{% url 'add_pet' %}" id="addPetForm">
+    <form method="POST" action="{% url 'add_pet' %}" id="addPetForm" enctype="multipart/form-data">
         {% csrf_token %}
+
+        <!-- Photo Upload -->
+        <div class="form-group">
+            <label>Pet Photo (Optional)</label>
+            <div class="file-upload-wrapper">
+                <label for="photo" class="file-upload-label" id="photoLabel">
+                    📷 Click to upload photo
+                    <div class="file-name" id="fileName"></div>
+                </label>
+                <input type="file" id="photo" name="photo" accept="image/*" onchange="updateFileName(this)">
+            </div>
+        </div>
+
         <div class="form-row">
             <div class="form-group">
                 <label for="name">Pet Name *</label>
@@ -365,12 +436,18 @@
 <div class="pets-grid">
     {% for pet in pets %}
     <div class="pet-card">
-        <span class="pet-icon">
-            {% if pet.species == 'dog' %}🐕
-            {% elif pet.species == 'cat' %}🐱
-            {% elif pet.species == 'bird' %}🐦
-            {% else %}🐾{% endif %}
-        </span>
+        <div class="pet-photo-container">
+            {% if pet.photo %}
+                <img src="{{ pet.photo.url }}" alt="{{ pet.name }}" class="pet-photo">
+            {% else %}
+                <span class="pet-icon">
+                    {% if pet.species == 'dog' %}🐕
+                    {% elif pet.species == 'cat' %}🐱
+                    {% elif pet.species == 'bird' %}🐦
+                    {% else %}🐾{% endif %}
+                </span>
+            {% endif %}
+        </div>
         <div class="pet-name">{{ pet.name }}</div>
         <div class="pet-info-row">
             <span class="pet-info-label">Species:</span>
@@ -421,6 +498,19 @@
 
 {% block extra_js %}
 <script>
+    // File upload preview
+    function updateFileName(input) {
+        const label = document.getElementById('photoLabel');
+        const fileName = document.getElementById('fileName');
+
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            fileName.textContent = file.name;
+            label.classList.add('has-file');
+            label.innerHTML = '✓ Photo selected<div class="file-name">' + file.name + '</div>';
+        }
+    }
+
     const breedOptions = {
         dog: ['Labrador Retriever', 'German Shepherd', 'Golden Retriever', 'French Bulldog', 'Bulldog', 'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Yorkshire Terrier', 'Boxer', 'Dachshund', 'Siberian Husky', 'Great Dane', 'Doberman Pinscher', 'Shih Tzu', 'Chihuahua', 'Border Collie', 'Pomeranian', 'Corgi', 'Other'],
         cat: ['Persian', 'Maine Coon', 'Siamese', 'Ragdoll', 'Bengal', 'British Shorthair', 'Abyssinian', 'Birman', 'Oriental Shorthair', 'Sphynx', 'Devon Rex', 'American Shorthair', 'Scottish Fold', 'Russian Blue', 'Norwegian Forest Cat', 'Exotic Shorthair', 'Burmese', 'Turkish Angora', 'Manx', 'Savannah', 'Other'],

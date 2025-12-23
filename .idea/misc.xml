@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Black">
-    <option name="sdkName" value="Python 3.13" />
+    <option name="sdkName" value="Python 3.12 virtualenv at D:\Projects\Petfolio\venv" />
   </component>
-<<<<<<< HEAD
-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.14 (petfolio-main)" project-jdk-type="Python SDK" />
-=======
-  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.13" project-jdk-type="Python SDK" />
->>>>>>> b81eb5c50b593d6948c5e8aea29f2d65d6811bf6
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12 virtualenv at D:\Projects\Petfolio\venv" project-jdk-type="Python SDK" />
 </project>

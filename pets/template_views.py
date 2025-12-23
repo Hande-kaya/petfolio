@@ -111,6 +111,9 @@ def add_pet_view(request):
         else:
             breed = selected_breed
 
+        # Handle photo upload
+        photo = request.FILES.get('photo')  # Get uploaded file
+
         # Create pet
         pet = Pet.objects.create(
             owner=request.user,
@@ -119,7 +122,8 @@ def add_pet_view(request):
             breed=breed,
             gender=gender,
             date_of_birth=date_of_birth,
-            notes=notes
+            notes=notes,
+            photo=photo  # Save photo
         )
 
         messages.success(request, f'{pet.name} has been added successfully!')
@@ -150,6 +154,14 @@ def edit_pet_view(request, pet_id):
         else:
             pet.breed = selected_breed
 
+        # Handle photo upload (only update if new photo is uploaded)
+        if 'photo' in request.FILES:
+            pet.photo = request.FILES['photo']
+
+        # Handle photo removal
+        if request.POST.get('remove_photo') == 'true':
+            pet.photo = None
+
         pet.save()
 
         messages.success(request, f'{pet.name} has been updated successfully!')
@@ -166,6 +178,11 @@ def delete_pet_view(request, pet_id):
 
     if request.method == 'POST':
         pet_name = pet.name
+
+        # Delete photo file if exists
+        if pet.photo:
+            pet.photo.delete()
+
         pet.delete()
         messages.success(request, f'{pet_name} has been removed from your pets.')
 

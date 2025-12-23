@@ -19,6 +19,7 @@ class Pet(models.Model):
     gender = models.CharField(max_length=10, blank=True)
     date_of_birth = models.DateField(null=True, blank=True)
     notes = models.TextField(blank=True)
+    photo = models.ImageField(upload_to='pet_photos/', blank=True, null=True)  # NEW: Photo field
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -32,7 +33,15 @@ class Pet(models.Model):
             age = today.year - self.date_of_birth.year
             # Adjust if birthday hasn't occurred yet this year
             if today.month < self.date_of_birth.month or \
-               (today.month == self.date_of_birth.month and today.day < self.date_of_birth.day):
+                    (today.month == self.date_of_birth.month and today.day < self.date_of_birth.day):
                 age -= 1
             return age
+        return None
+
+    @property
+    def photo_url(self):
+        """Return photo URL or placeholder based on species"""
+        if self.photo:
+            return self.photo.url
+        # Return emoji as fallback (we'll handle this in template)
         return None

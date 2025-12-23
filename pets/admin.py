@@ -1,3 +1,10 @@
+# pets/admin.py
 from django.contrib import admin
+from .models import Pet
 
-# Register your models here.
+@admin.register(Pet)
+class PetAdmin(admin.ModelAdmin):
+    list_display = ['name', 'species', 'breed', 'owner', 'created_at']
+    list_filter = ['species', 'gender']
+    search_fields = ['name', 'breed', 'owner__username']
+    ordering = ['-created_at']

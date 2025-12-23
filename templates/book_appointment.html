@@ -1,0 +1,438 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment - Petfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .book-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+        color: #1f2937;
+        margin-bottom: 10px;
+    }
+
+    .book-form {
+        background: #f9fafb;
+        padding: 30px;
+        border-radius: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #374151;
+        font-weight: 500;
+    }
+
+    .required {
+        color: #ef4444;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-control:disabled {
+        background: #f3f4f6;
+        cursor: not-allowed;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .help-text {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+
+    .info-box {
+        background: #dbeafe;
+        border-left: 4px solid #3b82f6;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .info-box p {
+        margin: 0;
+        color: #1e40af;
+        font-size: 14px;
+    }
+
+    .clinic-card {
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .clinic-card:hover {
+        border-color: #667eea;
+        background: #f9fafb;
+    }
+
+    .clinic-card.selected {
+        border-color: #667eea;
+        background: #ede9fe;
+    }
+
+    .clinic-card input[type="radio"] {
+        margin-right: 10px;
+    }
+
+    .clinic-name {
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 5px;
+    }
+
+    .clinic-location {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 3px;
+    }
+
+    .clinic-type {
+        display: inline-block;
+        padding: 2px 8px;
+        background: #667eea;
+        color: white;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 20px;
+        color: #6b7280;
+    }
+
+    .no-clinics {
+        text-align: center;
+        padding: 40px 20px;
+        color: #6b7280;
+        background: #f9fafb;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="book-container">
+    <div class="page-header">
+        <h1>📅 Book Appointment</h1>
+        <p>Schedule a visit to the vet for your pet</p>
+    </div>
+
+    <div class="info-box">
+        <p>💡 <strong>Tip:</strong> Select your location to see available clinics nearby!</p>
+    </div>
+
+    <div class="book-form">
+        <form method="POST" id="bookingForm">
+            {% csrf_token %}
+
+            <!-- Pet Selection -->
+            <div class="form-group">
+                <label for="pet">Select Pet <span class="required">*</span></label>
+                <select id="pet" name="pet" class="form-control" required>
+                    <option value="">Choose your pet</option>
+                    {% for pet in pets %}
+                    <option value="{{ pet.id }}">
+                        {% if pet.species == 'dog' %}🐕
+                        {% elif pet.species == 'cat' %}🐱
+                        {% elif pet.species == 'bird' %}🐦
+                        {% else %}🐾{% endif %}
+                        {{ pet.name }}
+                        {% if pet.breed %}- {{ pet.breed }}{% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+                <p class="help-text">Select which pet this appointment is for</p>
+            </div>
+
+            <!-- Location Selection -->
+            <h3 style="margin: 30px 0 20px 0; color: #374151;">📍 Select Location</h3>
+
+            <!-- İl (Province) -->
+            <div class="form-group">
+                <label for="il">İl (Province) <span class="required">*</span></label>
+                <select id="il" name="il" class="form-control" required onchange="loadDistricts()">
+                    <option value="">Select province</option>
+                    {% for province in provinces %}
+                    <option value="{{ province }}">{{ province }}</option>
+                    {% endfor %}
+                </select>
+                <p class="help-text">Select your province</p>
+            </div>
+
+            <!-- İlçe (District) -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ilce">İlçe (District) <span class="required">*</span></label>
+                    <select id="ilce" name="ilce" class="form-control" required disabled onchange="loadNeighborhoods()">
+                        <option value="">Select province first</option>
+                    </select>
+                    <p class="help-text">Select district or "Tümü" for all</p>
+                </div>
+
+                <!-- Mahalle (Neighborhood) -->
+                <div class="form-group">
+                    <label for="mahalle">Mahalle (Neighborhood)</label>
+                    <select id="mahalle" name="mahalle" class="form-control" disabled onchange="loadClinics()">
+                        <option value="">Select district first</option>
+                    </select>
+                    <p class="help-text">Select neighborhood or "Tümü" for all</p>
+                </div>
+            </div>
+
+            <!-- Clinic Selection -->
+            <div class="form-group">
+                <label>Select Clinic <span class="required">*</span></label>
+                <div id="clinicsList">
+                    <div class="no-clinics">
+                        Please select a location to see available clinics
+                    </div>
+                </div>
+                <input type="hidden" id="clinic" name="clinic" required>
+            </div>
+
+            <!-- Date and Time -->
+            <h3 style="margin: 30px 0 20px 0; color: #374151;">📅 Appointment Details</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">Date <span class="required">*</span></label>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        class="form-control"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="time">Time <span class="required">*</span></label>
+                    <input
+                        type="time"
+                        id="time"
+                        name="time"
+                        class="form-control"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Purpose -->
+            <div class="form-group">
+                <label for="purpose">Purpose of Visit <span class="required">*</span></label>
+                <select id="purpose" name="purpose" class="form-control" required>
+                    <option value="checkup">Regular Checkup</option>
+                    <option value="vaccination">Vaccination</option>
+                    <option value="surgery">Surgery</option>
+                    <option value="grooming">Grooming</option>
+                    <option value="dental">Dental Care</option>
+                    <option value="emergency">Emergency</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+                <label for="notes">Additional Notes (Optional)</label>
+                <textarea
+                    id="notes"
+                    name="notes"
+                    class="form-control"
+                    placeholder="Any additional information..."
+                ></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+                <a href="{% url 'appointments' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+
+    // Load districts when province is selected
+    async function loadDistricts() {
+        const il = document.getElementById('il').value;
+        const ilceSelect = document.getElementById('ilce');
+        const mahalleSelect = document.getElementById('mahalle');
+
+        // Reset dependent selects
+        ilceSelect.innerHTML = '<option value="">Loading...</option>';
+        ilceSelect.disabled = true;
+        mahalleSelect.innerHTML = '<option value="">Select district first</option>';
+        mahalleSelect.disabled = true;
+        document.getElementById('clinicsList').innerHTML = '<div class="no-clinics">Select location to see clinics</div>';
+
+        if (!il) return;
+
+        try {
+            const response = await fetch(`/api/districts/?il=${encodeURIComponent(il)}`);
+            const data = await response.json();
+
+            ilceSelect.innerHTML = '<option value="tumu">Tümü (All)</option>';
+            data.districts.forEach(district => {
+                ilceSelect.innerHTML += `<option value="${district}">${district}</option>`;
+            });
+            ilceSelect.disabled = false;
+        } catch (error) {
+            console.error('Error loading districts:', error);
+            ilceSelect.innerHTML = '<option value="">Error loading districts</option>';
+        }
+    }
+
+    // Load neighborhoods when district is selected
+    async function loadNeighborhoods() {
+        const il = document.getElementById('il').value;
+        const ilce = document.getElementById('ilce').value;
+        const mahalleSelect = document.getElementById('mahalle');
+
+        mahalleSelect.innerHTML = '<option value="">Loading...</option>';
+        mahalleSelect.disabled = true;
+
+        if (!il || !ilce || ilce === 'tumu') {
+            mahalleSelect.innerHTML = '<option value="tumu">Tümü (All)</option>';
+            mahalleSelect.disabled = false;
+            loadClinics();
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/neighborhoods/?il=${encodeURIComponent(il)}&ilce=${encodeURIComponent(ilce)}`);
+            const data = await response.json();
+
+            mahalleSelect.innerHTML = '<option value="tumu">Tümü (All)</option>';
+            data.neighborhoods.forEach(neighborhood => {
+                mahalleSelect.innerHTML += `<option value="${neighborhood}">${neighborhood}</option>`;
+            });
+            mahalleSelect.disabled = false;
+            loadClinics();
+        } catch (error) {
+            console.error('Error loading neighborhoods:', error);
+            mahalleSelect.innerHTML = '<option value="">Error loading neighborhoods</option>';
+        }
+    }
+
+    // Load clinics based on location
+    async function loadClinics() {
+        const il = document.getElementById('il').value;
+        const ilce = document.getElementById('ilce').value || 'tumu';
+        const mahalle = document.getElementById('mahalle').value || 'tumu';
+        const clinicsList = document.getElementById('clinicsList');
+
+        if (!il) {
+            clinicsList.innerHTML = '<div class="no-clinics">Please select a province</div>';
+            return;
+        }
+
+        clinicsList.innerHTML = '<div class="loading">Loading clinics...</div>';
+
+        try {
+            const response = await fetch(`/api/clinics/?il=${encodeURIComponent(il)}&ilce=${encodeURIComponent(ilce)}&mahalle=${encodeURIComponent(mahalle)}`);
+            const data = await response.json();
+
+            if (data.clinics.length === 0) {
+                clinicsList.innerHTML = '<div class="no-clinics">⚠️ No clinics found in this area</div>';
+                return;
+            }
+
+            let html = '';
+            data.clinics.forEach(clinic => {
+                html += `
+                    <div class="clinic-card" onclick="selectClinic(${clinic.id}, this)">
+                        <input type="radio" name="clinic_radio" value="${clinic.id}" style="display: none;">
+                        <div class="clinic-name">🏥 ${clinic.name}</div>
+                        <div class="clinic-location">📍 ${clinic.location}</div>
+                        ${clinic.phone ? `<div class="clinic-location">📞 ${clinic.phone}</div>` : ''}
+                        <span class="clinic-type">${clinic.type}</span>
+                    </div>
+                `;
+            });
+
+            clinicsList.innerHTML = html;
+        } catch (error) {
+            console.error('Error loading clinics:', error);
+            clinicsList.innerHTML = '<div class="no-clinics">Error loading clinics</div>';
+        }
+    }
+
+    // Select clinic
+    function selectClinic(clinicId, element) {
+        // Remove previous selection
+        document.querySelectorAll('.clinic-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+
+        // Mark as selected
+        element.classList.add('selected');
+        element.querySelector('input[type="radio"]').checked = true;
+
+        // Set hidden input value
+        document.getElementById('clinic').value = clinicId;
+    }
+
+    // Form validation
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        const clinicId = document.getElementById('clinic').value;
+        if (!clinicId) {
+            e.preventDefault();
+            alert('Please select a clinic');
+            return false;
+        }
+    });
+</script>
+{% endblock %}
