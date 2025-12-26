@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+    <title>Sign up - Petfolio</title>
+</head>
+<body>
+    <!-- Background Image -->
+    <img src="{% static 'images/PetFolio_background.png' %}" alt="" class="back">
+
+    <div class="signup-box">
+        <!-- Django Registration Form -->
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            <h2>Sign up</h2>
+
+            <!-- Show Django messages (errors/success) -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Username -->
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+                autocomplete="username"
+            ><br><br>
+
+            <!-- Email -->
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+                autocomplete="email"
+            ><br><br>
+
+            <!-- First Name and Last Name (side by side) -->
+            <div class="name-row">
+                <input
+                    type="text"
+                    name="first_name"
+                    placeholder="First Name"
+                    autocomplete="given-name"
+                    class="half-width"
+                >
+                <input
+                    type="text"
+                    name="last_name"
+                    placeholder="Last Name"
+                    autocomplete="family-name"
+                    class="half-width"
+                >
+            </div>
+            <br>
+
+            <!-- Password -->
+            <div class="password-box">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                    autocomplete="new-password"
+                    minlength="6"
+                >
+                <p class="password-hint">Minimum 6 characters</p>
+                <br>
+
+                <!-- Confirm Password -->
+                <input
+                    type="password"
+                    name="password_confirm"
+                    placeholder="Confirm Password"
+                    required
+                    autocomplete="new-password"
+                    minlength="6"
+                >
+            </div>
+            <br><br>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <button type="reset" class="reset">Reset</button>
+                <button type="submit" class="submit">Create Account</button>
+            </div>
+
+            <!-- Login link -->
+            <div class="signup-link">
+                <p>Already have an account? <a href="{% url 'login' %}">Log in here</a></p>
+            </div>
+        </form>
+
+        <!-- Cute dog and cat images -->
+        <img src="{% static 'images/kopkeeee.png' %}" alt="Dog" class="dog">
+        <img src="{% static 'images/kedoo.png' %}" alt="Cat" class="cat">
+    </div>
+</body>
+</html>

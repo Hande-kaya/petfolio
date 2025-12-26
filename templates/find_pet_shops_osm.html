@@ -240,9 +240,8 @@
 <script>
     let map;
     let markers = [];
-    let allClinics = {{ clinics|length > 0|yesno:"true,false" }};
+    let allClinics = {% if clinics %}true{% else %}false{% endif %}; // ✅ FIXED
     let clinicsData = [];
-    let currentFilter = 'all';
 
     // Initialize map
     function initMap() {

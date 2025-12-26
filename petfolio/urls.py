@@ -7,7 +7,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     # API endpoints
-    path('api/auth/', include('accounts.urls')),
+    path('', include('accounts.urls')),
     path('api/pets/', include('pets.urls')),
     # Template-based views (no api/ prefix for user-facing pages)
     path('', include('pets.template_urls')),

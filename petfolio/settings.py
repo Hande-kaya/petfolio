@@ -105,6 +105,8 @@ USE_TZ = True
 
 # Static files
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Add this line!
 
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
@@ -133,3 +135,4 @@ LOGOUT_REDIRECT_URL = 'login'
 # Media files (uploaded content)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
