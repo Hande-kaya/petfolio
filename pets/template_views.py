@@ -23,19 +23,19 @@ def register_view(request):
         # Validation
         if password1 != password2:
             messages.error(request, 'Passwords do not match!')
-            return render(request, 'register.html')
+            return render(request, 'register_HASTI.html')
 
         if len(password1) < 6:
             messages.error(request, 'Password must be at least 6 characters long!')
-            return render(request, 'register.html')
+            return render(request, 'register_HASTI.html')
 
         if User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists!')
-            return render(request, 'register.html')
+            return render(request, 'register_HASTI.html')
 
         if User.objects.filter(email=email).exists():
             messages.error(request, 'Email already registered!')
-            return render(request, 'register.html')
+            return render(request, 'register_HASTI.html')
 
         # Create user
         user = User.objects.create_user(
@@ -49,7 +49,7 @@ def register_view(request):
         messages.success(request, 'Account created successfully! Please login.')
         return redirect('login')
 
-    return render(request, 'register.html')
+    return render(request, 'register_HASTI.html')
 
 
 def login_view(request):
@@ -70,7 +70,7 @@ def login_view(request):
         else:
             messages.error(request, 'Invalid username or password!')
 
-    return render(request, 'login.html')
+    return render(request, 'login_HASTI.html')
 
 
 @login_required
@@ -168,7 +168,7 @@ def edit_pet_view(request, pet_id):
         return redirect('profile')
 
     context = {'pet': pet}
-    return render(request, 'edit_pet.html', context)
+    return render(request, 'edit_pet_HASTI.html', context)
 
 
 @login_required

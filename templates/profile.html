@@ -1,593 +1,307 @@
-{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Petfolio</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <h3>Menu</h3>
+            <ul class="sidebar-menu">
+                <li><a href="{% url 'profile' %}" class="active">Profile</a></li>
+                <li><a href="{% url 'subscription' %}">Subscription</a></li>
+                <li><a href="#">Find Nearest Petshop</a></li>
+                <li><a href="#">Appointments</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+        </aside>
 
-{% block title %}My Profile - Petfolio{% endblock %}
-
-{% block extra_css %}
-<style>
-    .profile-header {
-        margin-bottom: 30px;
-        padding-bottom: 20px;
-        border-bottom: 2px solid #f3f4f6;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .profile-header-left h1 {
-        color: #1f2937;
-        margin-bottom: 5px;
-    }
-
-    .subscription-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 14px;
-        color: white;
-        margin-top: 10px;
-    }
-
-    .subscription-badge.free {
-        background: #6b7280;
-    }
-
-    .subscription-badge.plus {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    }
-
-    .subscription-badge.premium {
-        background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-    }
-
-    .btn-manage-subscription {
-        padding: 10px 20px;
-        background: #667eea;
-        color: white;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 500;
-        transition: all 0.3s;
-    }
-
-    .btn-manage-subscription:hover {
-        background: #5568d3;
-        transform: translateY(-2px);
-    }
-
-    .profile-info {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 15px;
-        margin-bottom: 30px;
-    }
-
-    .info-card {
-        background: #f9fafb;
-        padding: 15px;
-        border-radius: 8px;
-        border-left: 4px solid #667eea;
-    }
-
-    .info-label {
-        font-size: 12px;
-        color: #6b7280;
-        text-transform: uppercase;
-        font-weight: 600;
-        margin-bottom: 5px;
-    }
-
-    .info-value {
-        font-size: 16px;
-        color: #1f2937;
-        font-weight: 500;
-    }
-
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-
-    .section-header h2 {
-        color: #1f2937;
-        font-size: 24px;
-    }
-
-    .pets-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 20px;
-        margin-bottom: 30px;
-    }
-
-    .pet-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        color: white;
-        position: relative;
-        transition: transform 0.3s ease;
-    }
-
-    .pet-card:hover {
-        transform: translateY(-5px);
-    }
-
-    /* Photo styling */
-    .pet-photo-container {
-        width: 100%;
-        height: 200px;
-        border-radius: 12px;
-        overflow: hidden;
-        margin-bottom: 15px;
-        background: rgba(255,255,255,0.1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .pet-photo {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .pet-icon {
-        font-size: 80px;
-    }
-
-    .pet-name {
-        font-size: 24px;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
-
-    .pet-info-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 8px;
-        font-size: 14px;
-    }
-
-    .pet-info-label {
-        opacity: 0.8;
-    }
-
-    .pet-actions {
-        margin-top: 15px;
-        display: flex;
-        gap: 10px;
-    }
-
-    .btn-small {
-        padding: 8px 15px;
-        font-size: 12px;
-    }
-
-    .btn-edit {
-        background: rgba(255,255,255,0.2);
-        color: white;
-        border: 1px solid rgba(255,255,255,0.3);
-    }
-
-    .btn-edit:hover {
-        background: rgba(255,255,255,0.3);
-    }
-
-    .btn-delete {
-        background: rgba(239,68,68,0.8);
-        color: white;
-    }
-
-    .btn-delete:hover {
-        background: rgba(220,38,38,0.9);
-    }
-
-    .empty-state {
-        text-align: center;
-        padding: 60px 20px;
-        color: #6b7280;
-    }
-
-    .empty-state-icon {
-        font-size: 64px;
-        margin-bottom: 20px;
-    }
-
-    .empty-state h3 {
-        margin-bottom: 10px;
-        color: #374151;
-    }
-
-    .add-pet-form {
-        background: #f9fafb;
-        padding: 25px;
-        border-radius: 12px;
-        margin-bottom: 30px;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        color: #374151;
-        font-weight: 500;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        font-size: 14px;
-        transition: border-color 0.3s;
-    }
-
-    .form-control:focus {
-        outline: none;
-        border-color: #667eea;
-    }
-
-    .form-row {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 20px;
-    }
-
-    textarea.form-control {
-        min-height: 100px;
-        resize: vertical;
-    }
-
-    .pet-notes {
-        margin-top: 10px;
-        padding: 10px;
-        background: rgba(255,255,255,0.2);
-        border-radius: 6px;
-        font-size: 13px;
-    }
-
-    .hidden {
-        display: none;
-    }
-
-    .checkbox-group {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 10px;
-    }
-
-    .checkbox-group input[type="checkbox"] {
-        width: 18px;
-        height: 18px;
-        cursor: pointer;
-    }
-
-    .checkbox-group label {
-        margin: 0;
-        cursor: pointer;
-    }
-
-    /* File upload styling */
-    .file-upload-wrapper {
-        position: relative;
-        overflow: hidden;
-        display: inline-block;
-        width: 100%;
-    }
-
-    .file-upload-label {
-        display: block;
-        padding: 12px;
-        background: white;
-        border: 2px dashed #d1d5db;
-        border-radius: 8px;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.3s;
-    }
-
-    .file-upload-label:hover {
-        border-color: #667eea;
-        background: #f9fafb;
-    }
-
-    .file-upload-label.has-file {
-        border-color: #10b981;
-        background: #d1fae5;
-        color: #065f46;
-    }
-
-    input[type="file"] {
-        position: absolute;
-        left: -9999px;
-    }
-
-    .file-name {
-        font-size: 14px;
-        color: #6b7280;
-        margin-top: 5px;
-    }
-</style>
-{% endblock %}
-
-{% block content %}
-<div class="profile-header">
-    <div class="profile-header-left">
-        <h1>My Profile</h1>
-        <span class="subscription-badge {{ user.subscription.tier }}">
-            {{ user.subscription.tier_icon }} {{ user.subscription.get_tier_display }} Plan
-        </span>
-    </div>
-    <div>
-        <a href="{% url 'subscription' %}" class="btn-manage-subscription">Manage Subscription</a>
-    </div>
-</div>
-
-<div class="profile-info">
-    <div class="info-card">
-        <div class="info-label">Username</div>
-        <div class="info-value">{{ user.username }}</div>
-    </div>
-    <div class="info-card">
-        <div class="info-label">Full Name</div>
-        <div class="info-value">{{ user.first_name }} {{ user.last_name }}</div>
-    </div>
-    <div class="info-card">
-        <div class="info-label">Email</div>
-        <div class="info-value">{{ user.email }}</div>
-    </div>
-    <div class="info-card">
-        <div class="info-label">Total Pets</div>
-        <div class="info-value">{{ pets.count }}</div>
-    </div>
-</div>
-
-<div class="add-pet-form">
-    <h3 style="margin-bottom: 20px; color: #1f2937;">➕ Add New Pet</h3>
-    <form method="POST" action="{% url 'add_pet' %}" id="addPetForm" enctype="multipart/form-data">
-        {% csrf_token %}
-
-        <!-- Photo Upload -->
-        <div class="form-group">
-            <label>Pet Photo (Optional)</label>
-            <div class="file-upload-wrapper">
-                <label for="photo" class="file-upload-label" id="photoLabel">
-                    📷 Click to upload photo
-                    <div class="file-name" id="fileName"></div>
-                </label>
-                <input type="file" id="photo" name="photo" accept="image/*" onchange="updateFileName(this)">
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div>
+                    <h1>My Profile</h1>
+                    <span class="subscription-badge {{ user.subscription.tier }}">
+                        {{ user.subscription.get_tier_display }}
+                    </span>
+                </div>
+                <a href="{% url 'subscription' %}" class="btn-manage">Manage Subscription</a>
             </div>
-        </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                <label for="name">Pet Name *</label>
-                <input type="text" id="name" name="name" class="form-control" required>
+            <!-- User Info Cards -->
+            <div class="user-info-grid">
+                <div class="info-card">
+                    <div class="info-label">Username</div>
+                    <div class="info-value">{{ user.username }}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value">{{ user.first_name }} {{ user.last_name }}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">{{ user.email }}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Pets</div>
+                    <div class="info-value">{{ pets.count }}</div>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="species">Species *</label>
-                <select id="species" name="species" class="form-control" required onchange="updateBreedOptions()">
-                    <option value="">Select species</option>
-                    <option value="dog">🐕 Dog</option>
-                    <option value="cat">🐱 Cat</option>
-                    <option value="bird">🐦 Bird</option>
-                    <option value="other">🐾 Other</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label for="breed">Breed</label>
-                <select id="breed" name="breed" class="form-control" onchange="handleBreedChange()">
-                    <option value="">Select species first</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="gender">Gender</label>
-                <select id="gender" name="gender" class="form-control">
-                    <option value="">Select gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                </select>
-            </div>
-        </div>
 
-        <div id="mixBreedQuestion" class="form-group hidden">
-            <div class="checkbox-group">
-                <input type="checkbox" id="is_mix_breed" name="is_mix_breed" onchange="handleMixBreedChange()">
-                <label for="is_mix_breed">Is it a mix breed?</label>
+            <!-- Add Pet Form -->
+            <div class="section-header">
+                <h2>Add New Pet</h2>
             </div>
-        </div>
-
-        <div id="customBreedField" class="form-group hidden">
-            <label for="custom_breed">Enter Breed Name</label>
-            <input type="text" id="custom_breed" name="custom_breed" class="form-control" placeholder="e.g., Labrador-Poodle Mix">
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label for="date_of_birth">Date of Birth</label>
-                <input type="date" id="date_of_birth" name="date_of_birth" class="form-control">
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="notes">Notes</label>
-            <textarea id="notes" name="notes" class="form-control" placeholder="Any special information about your pet..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Add Pet</button>
-    </form>
-</div>
-
-<div class="section-header">
-    <h2>🐾 My Pets</h2>
-</div>
-
-{% if pets %}
-<div class="pets-grid">
-    {% for pet in pets %}
-    <div class="pet-card">
-        <div class="pet-photo-container">
-            {% if pet.photo %}
-                <img src="{{ pet.photo.url }}" alt="{{ pet.name }}" class="pet-photo">
-            {% else %}
-                <span class="pet-icon">
-                    {% if pet.species == 'dog' %}🐕
-                    {% elif pet.species == 'cat' %}🐱
-                    {% elif pet.species == 'bird' %}🐦
-                    {% else %}🐾{% endif %}
-                </span>
-            {% endif %}
-        </div>
-        <div class="pet-name">{{ pet.name }}</div>
-        <div class="pet-info-row">
-            <span class="pet-info-label">Species:</span>
-            <span>{{ pet.get_species_display }}</span>
-        </div>
-        {% if pet.breed %}
-        <div class="pet-info-row">
-            <span class="pet-info-label">Breed:</span>
-            <span>{{ pet.breed }}</span>
-        </div>
-        {% endif %}
-        {% if pet.gender %}
-        <div class="pet-info-row">
-            <span class="pet-info-label">Gender:</span>
-            <span>{{ pet.gender }}</span>
-        </div>
-        {% endif %}
-        {% if pet.date_of_birth %}
-        <div class="pet-info-row">
-            <span class="pet-info-label">Age:</span>
-            <span>{{ pet.age }} years old</span>
-        </div>
-        {% endif %}
-        {% if pet.notes %}
-        <div class="pet-notes">
-            📝 {{ pet.notes }}
-        </div>
-        {% endif %}
-        <div class="pet-actions">
-            <a href="{% url 'edit_pet' pet.id %}" class="btn btn-edit btn-small">Edit</a>
-            <form method="POST" action="{% url 'delete_pet' pet.id %}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete {{ pet.name }}?');">
+            <form method="POST" enctype="multipart/form-data" class="add-pet-form" id="add-pet-form">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-delete btn-small">Delete</button>
+                
+                <!-- Photo Upload -->
+                <div class="form-group">
+                    <label>Pet Photo</label>
+                    <div class="file-upload-wrapper">
+                        <label for="id_photo" class="file-upload-label" id="file-label">
+                            Click to upload photo
+                        </label>
+                        <input type="file" name="photo" id="id_photo" accept="image/*" onchange="updateFileName(this)">
+                        <span class="file-name" id="file-name"></span>
+                    </div>
+                </div>
+
+                <!-- Pet Name -->
+                <div class="form-group">
+                    <label for="id_name">Pet Name *</label>
+                    <input type="text" name="name" id="id_name" class="form-control" required>
+                </div>
+
+                <!-- Species and Breed Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_species">Species *</label>
+                        <select name="species" id="id_species" class="form-control" onchange="updateBreedOptions()" required>
+                            <option value="">Select Species</option>
+                            <option value="dog">Dog</option>
+                            <option value="cat">Cat</option>
+                            <option value="bird">Bird</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_breed">Breed</label>
+                        <select name="breed" id="id_breed" class="form-control" onchange="handleBreedChange()">
+                            <option value="">Select species first</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Mix Breed Question (Hidden by default) -->
+                <div class="form-group hidden" id="mix-breed-question">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="is_mix_breed" onchange="handleMixBreedChange()">
+                        <label for="is_mix_breed">Is it a mix breed?</label>
+                    </div>
+                </div>
+
+                <!-- Custom Breed Input (Hidden by default) -->
+                <div class="form-group hidden" id="custom-breed-group">
+                    <label for="id_custom_breed">Enter Custom Breed</label>
+                    <input type="text" id="id_custom_breed" class="form-control" placeholder="e.g., Golden Retriever Mix">
+                </div>
+
+                <!-- Gender and Date of Birth Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="id_gender">Gender</label>
+                        <select name="gender" id="id_gender" class="form-control">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_date_of_birth">Date of Birth</label>
+                        <input type="date" name="date_of_birth" id="id_date_of_birth" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-group">
+                    <label for="id_notes">Notes</label>
+                    <textarea name="notes" id="id_notes" class="form-control" rows="4" placeholder="Additional information about your pet..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary">Add Pet</button>
             </form>
-        </div>
+
+            <!-- My Pets Section -->
+            <div class="section-header">
+                <h2>My Pets</h2>
+            </div>
+
+            {% if pets %}
+                <div class="pets-grid">
+                    {% for pet in pets %}
+                    <div class="pet-card">
+                        <div class="pet-photo-container">
+                            {% if pet.photo %}
+                                <img src="{{ pet.photo.url }}" alt="{{ pet.name }}" class="pet-photo">
+                            {% else %}
+                                <span class="pet-icon">🐾</span>
+                            {% endif %}
+                        </div>
+                        <div class="pet-name">{{ pet.name }}</div>
+                        <div class="pet-info-row">
+                            <span class="pet-info-label">Species:</span>
+                            <span>{{ pet.get_species_display }}</span>
+                        </div>
+                        {% if pet.breed %}
+                        <div class="pet-info-row">
+                            <span class="pet-info-label">Breed:</span>
+                            <span>{{ pet.breed }}</span>
+                        </div>
+                        {% endif %}
+                        {% if pet.gender %}
+                        <div class="pet-info-row">
+                            <span class="pet-info-label">Gender:</span>
+                            <span>{{ pet.gender }}</span>
+                        </div>
+                        {% endif %}
+                        {% if pet.age %}
+                        <div class="pet-info-row">
+                            <span class="pet-info-label">Age:</span>
+                            <span>{{ pet.age }}</span>
+                        </div>
+                        {% endif %}
+                        {% if pet.notes %}
+                        <div class="pet-notes">
+                            <strong>Notes:</strong> {{ pet.notes }}
+                        </div>
+                        {% endif %}
+                        <div class="pet-actions">
+                            <a href="{% url 'edit_pet' pet.id %}" class="btn-small btn-edit">Edit</a>
+                            <form method="POST" action="{% url 'delete_pet' pet.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-small btn-delete" onclick="return confirm('Are you sure you want to delete {{ pet.name }}?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <h3>No pets yet</h3>
+                    <p>Add your first pet using the form above!</p>
+                </div>
+            {% endif %}
+        </main>
     </div>
-    {% endfor %}
-</div>
-{% else %}
-<div class="empty-state">
-    <div class="empty-state-icon">🐾</div>
-    <h3>No pets yet!</h3>
-    <p>Add your first pet using the form above</p>
-</div>
-{% endif %}
 
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    // File upload preview
-    function updateFileName(input) {
-        const label = document.getElementById('photoLabel');
-        const fileName = document.getElementById('fileName');
-
-        if (input.files && input.files[0]) {
-            const file = input.files[0];
-            fileName.textContent = file.name;
-            label.classList.add('has-file');
-            label.innerHTML = '✓ Photo selected<div class="file-name">' + file.name + '</div>';
+    <script>
+        // File upload preview
+        function updateFileName(input) {
+            const fileName = input.files[0]?.name;
+            const fileLabel = document.getElementById('file-label');
+            const fileNameSpan = document.getElementById('file-name');
+            
+            if (fileName) {
+                fileLabel.textContent = '✓ Photo selected';
+                fileLabel.classList.add('has-file');
+                fileNameSpan.textContent = fileName;
+            }
         }
-    }
 
-    const breedOptions = {
-        dog: ['Labrador Retriever', 'German Shepherd', 'Golden Retriever', 'French Bulldog', 'Bulldog', 'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Yorkshire Terrier', 'Boxer', 'Dachshund', 'Siberian Husky', 'Great Dane', 'Doberman Pinscher', 'Shih Tzu', 'Chihuahua', 'Border Collie', 'Pomeranian', 'Corgi', 'Other'],
-        cat: ['Persian', 'Maine Coon', 'Siamese', 'Ragdoll', 'Bengal', 'British Shorthair', 'Abyssinian', 'Birman', 'Oriental Shorthair', 'Sphynx', 'Devon Rex', 'American Shorthair', 'Scottish Fold', 'Russian Blue', 'Norwegian Forest Cat', 'Exotic Shorthair', 'Burmese', 'Turkish Angora', 'Manx', 'Savannah', 'Other'],
-        bird: ['Parakeet (Budgie)', 'Cockatiel', 'African Grey Parrot', 'Macaw', 'Cockatoo', 'Lovebird', 'Conure', 'Canary', 'Finch', 'Parrotlet', 'Amazon Parrot', 'Quaker Parrot', 'Eclectus', 'Caique', 'Senegal Parrot', 'Other'],
-        other: ['Other']
-    };
+        // Breed options for each species
+        const breedOptions = {
+            dog: ['Labrador Retriever', 'German Shepherd', 'Golden Retriever', 'Bulldog', 'Poodle', 'Beagle', 'Rottweiler', 'Yorkshire Terrier', 'Boxer', 'Dachshund', 'Other'],
+            cat: ['Persian', 'Maine Coon', 'Siamese', 'Ragdoll', 'British Shorthair', 'Sphynx', 'Scottish Fold', 'Bengal', 'Russian Blue', 'Abyssinian', 'Other'],
+            bird: ['Parrot', 'Canary', 'Finch', 'Cockatiel', 'Parakeet', 'Lovebird', 'Macaw', 'Cockatoo', 'Conure', 'Other'],
+            other: ['Other']
+        };
 
-    function updateBreedOptions() {
-        const speciesSelect = document.getElementById('species');
-        const breedSelect = document.getElementById('breed');
-        const species = speciesSelect.value;
-        breedSelect.innerHTML = '<option value="">Select breed</option>';
-        if (species && breedOptions[species]) {
-            breedOptions[species].forEach(breed => {
-                const option = document.createElement('option');
-                option.value = breed;
-                option.textContent = breed;
-                breedSelect.appendChild(option);
-            });
-            breedSelect.disabled = false;
-        } else {
-            breedSelect.innerHTML = '<option value="">Select species first</option>';
-            breedSelect.disabled = true;
-        }
-        document.getElementById('mixBreedQuestion').classList.add('hidden');
-        document.getElementById('customBreedField').classList.add('hidden');
-        document.getElementById('is_mix_breed').checked = false;
-        document.getElementById('custom_breed').value = '';
-    }
-
-    function handleBreedChange() {
-        const breedSelect = document.getElementById('breed');
-        const mixBreedQuestion = document.getElementById('mixBreedQuestion');
-        const customBreedField = document.getElementById('customBreedField');
-        if (breedSelect.value === 'Other') {
-            mixBreedQuestion.classList.remove('hidden');
-        } else {
-            mixBreedQuestion.classList.add('hidden');
-            customBreedField.classList.add('hidden');
+        // Update breed dropdown based on species selection
+        function updateBreedOptions() {
+            const speciesSelect = document.getElementById('id_species');
+            const breedSelect = document.getElementById('id_breed');
+            const species = speciesSelect.value;
+            
+            // Clear current options
+            breedSelect.innerHTML = '<option value="">Select Breed</option>';
+            
+            // Add new options if species is selected
+            if (species && breedOptions[species]) {
+                breedOptions[species].forEach(breed => {
+                    const option = document.createElement('option');
+                    option.value = breed;
+                    option.textContent = breed;
+                    breedSelect.appendChild(option);
+                });
+            }
+            
+            // Reset mix breed section
+            document.getElementById('mix-breed-question').classList.add('hidden');
+            document.getElementById('custom-breed-group').classList.add('hidden');
             document.getElementById('is_mix_breed').checked = false;
-            document.getElementById('custom_breed').value = '';
         }
-    }
 
-    function handleMixBreedChange() {
-        const isMixBreed = document.getElementById('is_mix_breed').checked;
-        const customBreedField = document.getElementById('customBreedField');
-        if (isMixBreed) {
-            customBreedField.classList.remove('hidden');
-            document.getElementById('custom_breed').required = true;
-        } else {
-            customBreedField.classList.add('hidden');
-            document.getElementById('custom_breed').required = false;
-            document.getElementById('custom_breed').value = '';
+        // Handle breed change to show/hide mix breed question
+        function handleBreedChange() {
+            const breedSelect = document.getElementById('id_breed');
+            const mixBreedQuestion = document.getElementById('mix-breed-question');
+            
+            if (breedSelect.value === 'Other') {
+                mixBreedQuestion.classList.remove('hidden');
+            } else {
+                mixBreedQuestion.classList.add('hidden');
+                document.getElementById('custom-breed-group').classList.add('hidden');
+                document.getElementById('is_mix_breed').checked = false;
+            }
         }
-    }
 
-    document.getElementById('addPetForm').addEventListener('submit', function(e) {
-        const customBreed = document.getElementById('custom_breed').value.trim();
-        const breedSelect = document.getElementById('breed');
-        if (customBreed) {
-            const hiddenInput = document.createElement('input');
-            hiddenInput.type = 'hidden';
-            hiddenInput.name = 'breed';
-            hiddenInput.value = customBreed;
-            this.appendChild(hiddenInput);
-            breedSelect.disabled = true;
+        // Handle mix breed checkbox change
+        function handleMixBreedChange() {
+            const isChecked = document.getElementById('is_mix_breed').checked;
+            const customBreedGroup = document.getElementById('custom-breed-group');
+            
+            if (isChecked) {
+                customBreedGroup.classList.remove('hidden');
+            } else {
+                customBreedGroup.classList.add('hidden');
+            }
         }
-    });
 
-    setTimeout(function() {
-        const alerts = document.querySelectorAll('.alert-success');
-        alerts.forEach(alert => {
-            alert.style.transition = 'opacity 0.5s';
-            alert.style.opacity = '0';
-            setTimeout(() => alert.remove(), 500);
+        // Form submission - handle custom breed
+        document.getElementById('add-pet-form').addEventListener('submit', function(e) {
+            const breedSelect = document.getElementById('id_breed');
+            const customBreedInput = document.getElementById('id_custom_breed');
+            const isMixBreed = document.getElementById('is_mix_breed').checked;
+            
+            // If custom breed is provided, use it
+            if (isMixBreed && customBreedInput.value.trim()) {
+                // Create hidden input for custom breed
+                let hiddenInput = document.getElementById('hidden_custom_breed');
+                if (!hiddenInput) {
+                    hiddenInput = document.createElement('input');
+                    hiddenInput.type = 'hidden';
+                    hiddenInput.name = 'breed';
+                    hiddenInput.id = 'hidden_custom_breed';
+                    this.appendChild(hiddenInput);
+                }
+                hiddenInput.value = customBreedInput.value.trim();
+                
+                // Disable the breed select so it doesn't override
+                breedSelect.disabled = true;
+            }
         });
-    }, 3000);
-</script>
-{% endblock %}
+    </script>
+</body>
+</html>

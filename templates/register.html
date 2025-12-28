@@ -1,150 +1,109 @@
-{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+    <title>Sign up - Petfolio</title>
+</head>
+<body>
+    <!-- Background Image -->
+    <img src="{% static 'images/PetFolio_background.png' %}" alt="" class="back">
 
-{% block title %}Register - Petfolio{% endblock %}
-
-{% block extra_css %}
-<style>
-    .auth-container {
-        max-width: 550px;
-        margin: 50px auto;
-    }
-
-    .auth-header {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .auth-header h1 {
-        color: #1f2937;
-        margin-bottom: 10px;
-    }
-
-    .auth-form {
-        background: #f9fafb;
-        padding: 40px;
-        border-radius: 12px;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        color: #374151;
-        font-weight: 500;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        font-size: 14px;
-    }
-
-    .form-control:focus {
-        outline: none;
-        border-color: #667eea;
-    }
-
-    .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-
-    .btn-full {
-        width: 100%;
-        padding: 14px;
-        font-size: 16px;
-    }
-
-    .auth-footer {
-        text-align: center;
-        margin-top: 20px;
-        color: #6b7280;
-    }
-
-    .auth-footer a {
-        color: #667eea;
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .auth-footer a:hover {
-        text-decoration: underline;
-    }
-
-    .errorlist {
-        list-style: none;
-        color: #ef4444;
-        font-size: 14px;
-        margin-top: 5px;
-    }
-</style>
-{% endblock %}
-
-{% block content %}
-<div class="auth-container">
-    <div class="auth-header">
-        <h1>Create Account 🐾</h1>
-        <p>Join Petfolio to manage your pets</p>
-    </div>
-
-    <div class="auth-form">
-        <form method="POST">
+    <div class="signup-box">
+        <!-- Django Registration Form -->
+        <form method="POST" action="{% url 'register' %}">
             {% csrf_token %}
-            <div class="form-group">
-                <label for="username">Username *</label>
-                <input type="text" id="username" name="username" class="form-control" required autofocus>
+
+            <h2>Sign up</h2>
+
+            <!-- Show Django messages (errors/success) -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Username -->
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+                autocomplete="username"
+            ><br><br>
+
+            <!-- Email -->
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+                autocomplete="email"
+            ><br><br>
+
+            <!-- First Name and Last Name (side by side) -->
+            <div class="name-row">
+                <input
+                    type="text"
+                    name="first_name"
+                    placeholder="First Name"
+                    autocomplete="given-name"
+                    class="half-width"
+                >
+                <input
+                    type="text"
+                    name="last_name"
+                    placeholder="Last Name"
+                    autocomplete="family-name"
+                    class="half-width"
+                >
             </div>
-            <div class="form-group">
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" class="form-control" required>
+            <br>
+
+            <!-- Password -->
+            <div class="password-box">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                    autocomplete="new-password"
+                    minlength="6"
+                >
+                <p class="password-hint">Minimum 6 characters</p>
+                <br>
+
+                <!-- Confirm Password -->
+                <input
+                    type="password"
+                    name="password_confirm"
+                    placeholder="Confirm Password"
+                    required
+                    autocomplete="new-password"
+                    minlength="6"
+                >
             </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="first_name">First Name</label>
-                    <input type="text" id="first_name" name="first_name" class="form-control">
-                </div>
-                <div class="form-group">
-                    <label for="last_name">Last Name</label>
-                    <input type="text" id="last_name" name="last_name" class="form-control">
-                </div>
+            <br><br>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <button type="reset" class="reset">Reset</button>
+                <button type="submit" class="submit">Create Account</button>
             </div>
-            <div class="form-group">
-                <label for="password1">Password *</label>
-                <input type="password" id="password1" name="password1" class="form-control" required>
-                <small style="color: #6b7280;">Minimum 6 characters</small>
+
+            <!-- Login link -->
+            <div class="signup-link">
+                <p>Already have an account? <a href="{% url 'login' %}">Log in here</a></p>
             </div>
-            <div class="form-group">
-                <label for="password2">Confirm Password *</label>
-                <input type="password" id="password2" name="password2" class="form-control" required>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
         </form>
-    </div>
 
-    <div class="auth-footer">
-        Already have an account? <a href="{% url 'login' %}">Login here</a>
+        <!-- Cute dog and cat images -->
+        <img src="{% static 'images/kopkeeee.png' %}" alt="Dog" class="dog">
+        <img src="{% static 'images/kedoo.png' %}" alt="Cat" class="cat">
     </div>
-</div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    // Password match validation
-    const password1 = document.getElementById('password1');
-    const password2 = document.getElementById('password2');
-    
-    password2.addEventListener('input', function() {
-        if (password1.value !== password2.value) {
-            password2.setCustomValidity('Passwords do not match');
-        } else {
-            password2.setCustomValidity('');
-        }
-    });
-</script>
-{% endblock %}
+</body>
+</html>

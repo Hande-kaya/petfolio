@@ -1,102 +1,70 @@
-{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <title>Log In - Petfolio</title>
+</head>
+<body>
+    <!-- Background Image -->
+    <img src="{% static 'images/PetFolio_background.png' %}" alt="" class="back">
 
-{% block title %}Login - Petfolio{% endblock %}
-
-{% block extra_css %}
-<style>
-    .auth-container {
-        max-width: 450px;
-        margin: 50px auto;
-    }
-
-    .auth-header {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .auth-header h1 {
-        color: #1f2937;
-        margin-bottom: 10px;
-    }
-
-    .auth-form {
-        background: #f9fafb;
-        padding: 40px;
-        border-radius: 12px;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        color: #374151;
-        font-weight: 500;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #d1d5db;
-        border-radius: 8px;
-        font-size: 14px;
-    }
-
-    .form-control:focus {
-        outline: none;
-        border-color: #667eea;
-    }
-
-    .btn-full {
-        width: 100%;
-        padding: 14px;
-        font-size: 16px;
-    }
-
-    .auth-footer {
-        text-align: center;
-        margin-top: 20px;
-        color: #6b7280;
-    }
-
-    .auth-footer a {
-        color: #667eea;
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .auth-footer a:hover {
-        text-decoration: underline;
-    }
-</style>
-{% endblock %}
-
-{% block content %}
-<div class="auth-container">
-    <div class="auth-header">
-        <h1>Welcome Back! 🐾</h1>
-        <p>Login to manage your pets</p>
-    </div>
-
-    <div class="auth-form">
-        <form method="POST">
+    <div class="login-box">
+        <!-- Django Login Form -->
+        <form method="POST" action="{% url 'login' %}">
             {% csrf_token %}
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" class="form-control" required autofocus>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" class="form-control" required>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">Login</button>
-        </form>
-    </div>
 
-    <div class="auth-footer">
-        Don't have an account? <a href="{% url 'register' %}">Register here</a>
+            <h2>Log in</h2>
+            <br>
+
+            <!-- Show Django messages (errors/success) -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Username field (Django uses username, not email by default) -->
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+                autocomplete="username"
+            ><br><br>
+
+            <!-- Password field -->
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+            <br><br>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <button type="reset" class="reset">Reset</button>
+                <button type="submit" class="submit">Log in</button>
+            </div>
+
+            <!-- Sign up link -->
+            <div class="signup-link">
+                <p>Don't have an account? <a href="{% url 'register' %}">Sign up here</a></p>
+            </div>
+        </form>
+
+        <!-- Cute dog and cat images -->
+        <img src="{% static 'images/kopkeeee.png' %}" alt="Dog" class="dog">
+        <img src="{% static 'images/kedoo.png' %}" alt="Cat" class="cat">
     </div>
-</div>
-{% endblock %}
+</body>
+</html>

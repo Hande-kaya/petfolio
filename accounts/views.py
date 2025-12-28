@@ -24,7 +24,7 @@ def login_view(request):
         else:
             messages.error(request, 'Invalid username or password. Please try again.')
 
-    return render(request, 'login_zehra.html')
+    return render(request, 'login.html')
 
 
 def register_view(request):
@@ -43,25 +43,25 @@ def register_view(request):
         # Validation
         if not username or not email or not password:
             messages.error(request, 'Please fill in all required fields!')
-            return render(request, 'register_zehra.html')
+            return render(request, 'register.html')
 
         # Check password match
         if password != password_confirm:
             messages.error(request, 'Passwords do not match!')
-            return render(request, 'register_zehra.html')
+            return render(request, 'register.html')
 
         # Check password length
         if len(password) < 6:
             messages.error(request, 'Password must be at least 6 characters!')
-            return render(request, 'register_zehra.html')
+            return render(request, 'register.html')
 
         if User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists!')
-            return render(request, 'register_zehra.html')
+            return render(request, 'register.html')
 
         if User.objects.filter(email=email).exists():
             messages.error(request, 'Email already registered!')
-            return render(request, 'register_zehra.html')
+            return render(request, 'register.html')
 
         # Create user
         user = User.objects.create_user(
@@ -78,7 +78,7 @@ def register_view(request):
         messages.success(request, f'Welcome to Petfolio, {user.username}! 🐾')
         return redirect('profile')
 
-    return render(request, 'register_zehra.html')
+    return render(request, 'register.html')
 
 
 def logout_view(request):

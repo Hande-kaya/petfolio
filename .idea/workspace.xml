@@ -5,29 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9cc0fced-ca75-45c8-a378-8b9c7fdd727a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/static/css/login.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/signup.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/About_Us_Icon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/Articles_icon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/Home_Icon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/LogIn_SignIn_Icon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/PetFolio_background.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/facebook.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/instagram.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/kedoo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/kopkeeee.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/petFolio_Logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/x.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/login_zehra.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/register_zehra.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/edit_pet.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/profile.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/edit_pet_HASTI.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/login_HASTI.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/profile_HASTI.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/register_HASTI.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/accounts/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/accounts/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/accounts/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/accounts/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/clinics/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/clinics/migrations/0001_initial.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/petfolio/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/petfolio/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/petfolio/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/petfolio/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/find_pet_shops_osm.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/find_pet_shops_osm.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pets/template_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/pets/template_views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/edit_pet.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/edit_pet.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/login_zehra.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register_zehra.html" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,7 +69,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "D:/Projects/Petfolio/static/images"
+    "last_opened_file_path": "D:/Projects/Petfolio"
   }
 }]]></component>
   <component name="RecentsManager">

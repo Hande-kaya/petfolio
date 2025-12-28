@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit {{ pet.name }} - Petfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+        color: #1f2937;
+        margin-bottom: 10px;
+    }
+
+    .edit-form {
+        background: #f9fafb;
+        padding: 30px;
+        border-radius: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #374151;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+    }
+
+    /* Current photo preview */
+    .current-photo-preview {
+        width: 100%;
+        max-width: 300px;
+        height: 200px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .current-photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .current-photo-preview .no-photo {
+        font-size: 64px;
+    }
+
+    .file-upload-wrapper {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .file-upload-label {
+        display: block;
+        padding: 12px;
+        background: white;
+        border: 2px dashed #d1d5db;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .file-upload-label:hover {
+        border-color: #667eea;
+        background: #f9fafb;
+    }
+
+    .file-upload-label.has-file {
+        border-color: #10b981;
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    input[type="file"] {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .file-name {
+        font-size: 14px;
+        color: #6b7280;
+        margin-top: 5px;
+    }
+
+    .photo-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .btn-remove-photo {
+        background: #ef4444;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-remove-photo:hover {
+        background: #dc2626;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="edit-container">
+    <div class="page-header">
+        <h1>✏️ Edit {{ pet.name }}</h1>
+        <p>Update your pet's information</p>
+    </div>
+
+    <div class="edit-form">
+        <form method="POST" id="editPetForm" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Current Photo Preview -->
+            <div class="form-group">
+                <label>Current Photo</label>
+                <div class="current-photo-preview">
+                    {% if pet.photo %}
+                        <img src="{{ pet.photo.url }}" alt="{{ pet.name }}" id="currentPhotoImg">
+                    {% else %}
+                        <span class="no-photo" id="noPhotoIcon">
+                            {% if pet.species == 'dog' %}🐕
+                            {% elif pet.species == 'cat' %}🐱
+                            {% elif pet.species == 'bird' %}🐦
+                            {% else %}🐾{% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+                <div class="photo-actions">
+                    {% if pet.photo %}
+                        <button type="button" class="btn-remove-photo" onclick="removePhoto()">
+                            Remove Photo
+                        </button>
+                    {% endif %}
+                </div>
+                <input type="hidden" id="remove_photo" name="remove_photo" value="false">
+            </div>
+
+            <!-- New Photo Upload -->
+            <div class="form-group">
+                <label>Upload New Photo (Optional)</label>
+                <div class="file-upload-wrapper">
+                    <label for="photo" class="file-upload-label" id="photoLabel">
+                        📷 Click to upload new photo
+                        <div class="file-name" id="fileName"></div>
+                    </label>
+                    <input type="file" id="photo" name="photo" accept="image/*" onchange="updateFileName(this)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Pet Name *</label>
+                <input type="text" id="name" name="name" class="form-control" value="{{ pet.name }}" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="species">Species *</label>
+                    <select id="species" name="species" class="form-control" required onchange="updateBreedOptions()">
+                        <option value="dog" {% if pet.species == 'dog' %}selected{% endif %}>🐕 Dog</option>
+                        <option value="cat" {% if pet.species == 'cat' %}selected{% endif %}>🐱 Cat</option>
+                        <option value="bird" {% if pet.species == 'bird' %}selected{% endif %}>🐦 Bird</option>
+                        <option value="other" {% if pet.species == 'other' %}selected{% endif %}>🐾 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="breed">Breed</label>
+                    <select id="breed" name="breed" class="form-control" onchange="handleBreedChange()">
+                        <option value="">Select breed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="mixBreedQuestion" class="form-group hidden">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="is_mix_breed" name="is_mix_breed" onchange="handleMixBreedChange()">
+                    <label for="is_mix_breed">Is it a mix breed?</label>
+                </div>
+            </div>
+
+            <div id="customBreedField" class="form-group hidden">
+                <label for="custom_breed">Enter Breed Name</label>
+                <input type="text" id="custom_breed" name="custom_breed" class="form-control" placeholder="e.g., Labrador-Poodle Mix">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" class="form-control">
+                        <option value="">Select gender</option>
+                        <option value="Male" {% if pet.gender == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if pet.gender == 'Female' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control" value="{{ pet.date_of_birth|date:'Y-m-d' }}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" class="form-control">{{ pet.notes }}</textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{% url 'profile' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // File upload preview
+    function updateFileName(input) {
+        const label = document.getElementById('photoLabel');
+        const fileName = document.getElementById('fileName');
+
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            fileName.textContent = file.name;
+            label.classList.add('has-file');
+            label.innerHTML = '✓ New photo selected<div class="file-name">' + file.name + '</div>';
+        }
+    }
+
+    // Remove photo function
+    function removePhoto() {
+        if (confirm('Are you sure you want to remove this photo?')) {
+            document.getElementById('remove_photo').value = 'true';
+            const preview = document.querySelector('.current-photo-preview');
+            preview.innerHTML = '<span class="no-photo">📷</span>';
+            document.querySelector('.btn-remove-photo').style.display = 'none';
+        }
+    }
+
+    const breedOptions = {
+        dog: ['Labrador Retriever', 'German Shepherd', 'Golden Retriever', 'French Bulldog', 'Bulldog', 'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Yorkshire Terrier', 'Boxer', 'Dachshund', 'Siberian Husky', 'Great Dane', 'Doberman Pinscher', 'Shih Tzu', 'Chihuahua', 'Border Collie', 'Pomeranian', 'Corgi', 'Other'],
+        cat: ['Persian', 'Maine Coon', 'Siamese', 'Ragdoll', 'Bengal', 'British Shorthair', 'Abyssinian', 'Birman', 'Oriental Shorthair', 'Sphynx', 'Devon Rex', 'American Shorthair', 'Scottish Fold', 'Russian Blue', 'Norwegian Forest Cat', 'Exotic Shorthair', 'Burmese', 'Turkish Angora', 'Manx', 'Savannah', 'Other'],
+        bird: ['Parakeet (Budgie)', 'Cockatiel', 'African Grey Parrot', 'Macaw', 'Cockatoo', 'Lovebird', 'Conure', 'Canary', 'Finch', 'Parrotlet', 'Amazon Parrot', 'Quaker Parrot', 'Eclectus', 'Caique', 'Senegal Parrot', 'Other'],
+        other: ['Other']
+    };
+
+    const currentBreed = "{{ pet.breed }}";
+
+    function updateBreedOptions() {
+        const speciesSelect = document.getElementById('species');
+        const breedSelect = document.getElementById('breed');
+        const species = speciesSelect.value;
+
+        breedSelect.innerHTML = '<option value="">Select breed</option>';
+
+        if (species && breedOptions[species]) {
+            breedOptions[species].forEach(breed => {
+                const option = document.createElement('option');
+                option.value = breed;
+                option.textContent = breed;
+                breedSelect.appendChild(option);
+            });
+
+            if (currentBreed) {
+                const breedExists = Array.from(breedSelect.options).some(opt => opt.value === currentBreed);
+                if (breedExists) {
+                    breedSelect.value = currentBreed;
+                } else if (currentBreed) {
+                    breedSelect.value = 'Other';
+                    handleBreedChange();
+                    document.getElementById('is_mix_breed').checked = true;
+                    handleMixBreedChange();
+                    document.getElementById('custom_breed').value = currentBreed;
+                }
+            }
+
+            breedSelect.disabled = false;
+        } else {
+            breedSelect.innerHTML = '<option value="">Select species first</option>';
+            breedSelect.disabled = true;
+        }
+    }
+
+    function handleBreedChange() {
+        const breedSelect = document.getElementById('breed');
+        const mixBreedQuestion = document.getElementById('mixBreedQuestion');
+        const customBreedField = document.getElementById('customBreedField');
+
+        if (breedSelect.value === 'Other') {
+            mixBreedQuestion.classList.remove('hidden');
+        } else {
+            mixBreedQuestion.classList.add('hidden');
+            customBreedField.classList.add('hidden');
+            document.getElementById('is_mix_breed').checked = false;
+            document.getElementById('custom_breed').value = '';
+        }
+    }
+
+    function handleMixBreedChange() {
+        const isMixBreed = document.getElementById('is_mix_breed').checked;
+        const customBreedField = document.getElementById('customBreedField');
+
+        if (isMixBreed) {
+            customBreedField.classList.remove('hidden');
+            document.getElementById('custom_breed').required = true;
+        } else {
+            customBreedField.classList.add('hidden');
+            document.getElementById('custom_breed').required = false;
+            document.getElementById('custom_breed').value = '';
+        }
+    }
+
+    document.getElementById('editPetForm').addEventListener('submit', function(e) {
+        const customBreed = document.getElementById('custom_breed').value.trim();
+        const breedSelect = document.getElementById('breed');
+
+        if (customBreed) {
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'breed';
+            hiddenInput.value = customBreed;
+            this.appendChild(hiddenInput);
+            breedSelect.disabled = true;
+        }
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+        updateBreedOptions();
+    });
+</script>
+{% endblock %}
