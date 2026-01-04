@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Petfolio{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <a href="{% url 'profile' %}" class="navbar-brand">
+            🐾 Petfolio
+        </a>
+        <div class="navbar-user">
+            <span>Hello, {{ user.first_name|default:user.username }}!</span>
+            <a href="{% url 'logout' %}" class="btn-navbar">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Left Sidebar - COMMON FOR ALL PAGES -->
+        <aside class="sidebar">
+            <h3>Menu</h3>
+            <ul class="sidebar-menu">
+                <li><a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Profile</a></li>
+                <li><a href="{% url 'subscription' %}" class="{% if request.resolver_match.url_name == 'subscription' %}active{% endif %}">Subscription</a></li>
+                <li><a href="{% url 'find_pet_shops' %}" class="{% if request.resolver_match.url_name == 'find_pet_shops' %}active{% endif %}">Find Nearest Petshop</a></li>
+                <li><a href="{% url 'appointments' %}" class="{% if request.resolver_match.url_name == 'appointments' %}active{% endif %}">Appointments</a></li>
+                <li><a href="#">Articles</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area - EACH PAGE CUSTOMIZES THIS -->
+        <main class="content-area">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}
+            <!-- Each page puts its specific content here -->
+            {% endblock %}
+        </main>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
