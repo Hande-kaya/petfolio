@@ -8,8 +8,44 @@
     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
+
+<!-- Transparent Public Header Style -->
+<header>
+    <nav class="navbar">
+        <!--Logo-->
+        <div class="logo">
+            <a href="{% url 'profile' %}">
+                <img src="{% static 'images/petFolio_Logo.png' %}" alt="PetFolio">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'images/Home_Icon.png' %}" class="icon">
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'about_us' %}">
+                    <img src="{% static 'images/About_Us_Icon.png' %}" class="icon">
+                    About Us
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'articles' %}">
+                    <img src="{% static 'images/Articles_icon.png' %}" class="icon">
+                    Articles
+                </a>
+            </li>
+        </ul>
+        <button class="bttn">
+            Welcome, {{ user.username }}!
+        </button>
+    </nav>
+</header>
+
 <body>
-    <!-- Top Navbar -->
+    <!-- Top Navbar
     <nav class="navbar">
         <a href="{% url 'profile' %}" class="navbar-brand">
             🐾 Petfolio
@@ -18,7 +54,7 @@
             <span>Hello, {{ user.first_name|default:user.username }}!</span>
             <a href="{% url 'logout' %}" class="btn-navbar">Logout</a>
         </div>
-    </nav>
+    </nav>-->
 
     <div class="dashboard-container">
         <!-- Left Sidebar - COMMON FOR ALL PAGES -->
@@ -29,7 +65,8 @@
                 <li><a href="{% url 'subscription' %}" class="{% if request.resolver_match.url_name == 'subscription' %}active{% endif %}">Subscription</a></li>
                 <li><a href="{% url 'find_pet_shops' %}" class="{% if request.resolver_match.url_name == 'find_pet_shops' %}active{% endif %}">Find Nearest Petshop</a></li>
                 <li><a href="{% url 'appointments' %}" class="{% if request.resolver_match.url_name == 'appointments' %}active{% endif %}">Appointments</a></li>
-                <li><a href="#">Articles</a></li>
+                <li><a href="{% url 'book_appointment' %}" class="{% if request.resolver_match.url_name == 'book_appointment' %}active{% endif %}">Book Appointment</a></li>
+                <li><a href="{% url 'logout' %}" style="color: #ef4444;">Logout</a></li>
             </ul>
         </aside>
 

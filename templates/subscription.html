@@ -103,7 +103,7 @@
 
 {% if current_tier != 'free' %}
 <div class="cancel-section">
-    <h3>⚠️ Cancel Subscription</h3>
+    <h3>Cancel Subscription</h3>
     <p>Cancelling will downgrade you to the Free plan. You'll lose access to premium features.</p>
     <form method="POST" action="{% url 'cancel_subscription' %}" onsubmit="return confirm('Are you sure you want to cancel your subscription? You will lose access to premium features.');">
         {% csrf_token %}
@@ -118,31 +118,47 @@
     .subscription-header {
         text-align: center;
         margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e5e7eb;
     }
 
     .subscription-header h1 {
         color: #1f2937;
         margin-bottom: 10px;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    .subscription-header p {
+        color: #6b7280;
+        font-size: 16px;
     }
 
     .current-plan {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        background: white;
+        border: 2px solid #6B46C1;
+        color: #1f2937;
         padding: 30px;
-        border-radius: 15px;
+        border-radius: 12px;
         text-align: center;
         margin-bottom: 40px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
     .current-plan h2 {
         margin-bottom: 10px;
-        font-size: 32px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #6B46C1;
+    }
+
+    .current-plan p {
+        color: #6b7280;
+        font-size: 16px;
     }
 
     .current-plan .tier-icon {
-        font-size: 48px;
-        margin-bottom: 10px;
+        display: none;
     }
 
     .plans-grid {
@@ -152,6 +168,167 @@
         margin-bottom: 40px;
     }
 
-    /* Additional subscription-specific styles... */
+    .plan-card {
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 30px;
+        position: relative;
+        transition: all 0.3s;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .plan-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        transform: translateY(-4px);
+    }
+
+    .plan-card.current {
+        border-color: #6B46C1;
+        box-shadow: 0 4px 16px rgba(107, 70, 193, 0.2);
+    }
+
+    .plan-card.recommended {
+        border-color: #6B46C1;
+        border-width: 3px;
+    }
+
+    .current-badge,
+    .recommended-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #6B46C1;
+        color: white;
+        padding: 6px 20px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .recommended-badge {
+        background: #10b981;
+    }
+
+    .plan-icon {
+        display: none;
+    }
+
+    .plan-name {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .plan-price {
+        font-size: 32px;
+        font-weight: 700;
+        color: #6B46C1;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .plan-features {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 25px;
+    }
+
+    .plan-features li {
+        padding: 10px 0;
+        color: #4b5563;
+        font-size: 15px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .plan-features li:last-child {
+        border-bottom: none;
+    }
+
+    .plan-features li::before {
+        content: "✓";
+        color: #10b981;
+        font-weight: 700;
+        margin-right: 10px;
+        font-size: 18px;
+    }
+
+    .plan-action {
+        text-align: center;
+    }
+
+    .btn-upgrade {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-primary {
+        background: #6B46C1;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #5a3ba3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(107, 70, 193, 0.3);
+    }
+
+    .btn-secondary {
+        background: #e5e7eb;
+        color: #6b7280;
+    }
+
+    .btn-disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .cancel-section {
+        background: white;
+        border: 2px solid #ef4444;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .cancel-section h3 {
+        color: #ef4444;
+        margin-bottom: 15px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .cancel-section p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+
+    .btn-cancel {
+        background: #ef4444;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-cancel:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
 </style>
 {% endblock %}

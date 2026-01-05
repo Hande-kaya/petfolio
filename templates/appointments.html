@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'base_profile.html' %}
 
 {% block title %}My Appointments - Petfolio{% endblock %}
 
@@ -8,18 +8,54 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 30px;
-        padding-bottom: 20px;
-        border-bottom: 2px solid #f3f4f6;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
     }
 
     .appointments-header h1 {
         color: #1f2937;
+        font-size: 28px;
+        font-weight: 700;
     }
 
     .header-actions {
         display: flex;
         gap: 10px;
+    }
+
+    .btn-secondary {
+        padding: 10px 20px;
+        background: white;
+        color: #6B46C1;
+        border: 2px solid #6B46C1;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .btn-secondary:hover {
+        background: #6B46C1;
+        color: white;
+    }
+
+    .btn-primary {
+        padding: 10px 20px;
+        background: #6B46C1;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .btn-primary:hover {
+        background: #5a3ba3;
+        transform: translateY(-2px);
     }
 
     .appointments-stats {
@@ -30,17 +66,17 @@
     }
 
     .stat-card {
-        background: #f9fafb;
+        background: white;
         padding: 20px;
-        border-radius: 12px;
+        border-radius: 8px;
         text-align: center;
-        border-left: 4px solid #667eea;
+        border: 2px solid #e5e7eb;
     }
 
     .stat-number {
         font-size: 32px;
-        font-weight: bold;
-        color: #1f2937;
+        font-weight: 700;
+        color: #6B46C1;
         margin-bottom: 5px;
     }
 
@@ -67,15 +103,16 @@
         font-weight: 600;
         color: #6b7280;
         transition: all 0.3s;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .tab.active {
-        color: #667eea;
-        border-bottom-color: #667eea;
+        color: #6B46C1;
+        border-bottom-color: #6B46C1;
     }
 
     .tab:hover {
-        color: #667eea;
+        color: #6B46C1;
     }
 
     .tab-content {
@@ -95,7 +132,7 @@
     .appointment-card {
         background: white;
         border: 2px solid #e5e7eb;
-        border-radius: 12px;
+        border-radius: 8px;
         padding: 20px;
         transition: all 0.3s;
     }
@@ -103,6 +140,7 @@
     .appointment-card:hover {
         transform: translateY(-3px);
         box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-color: #6B46C1;
     }
 
     .appointment-header {
@@ -116,9 +154,9 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 12px;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
         font-weight: 600;
         color: white;
     }
@@ -137,20 +175,20 @@
 
     .appointment-pet {
         font-size: 20px;
-        font-weight: bold;
+        font-weight: 700;
         color: #1f2937;
         margin-bottom: 10px;
     }
 
     .appointment-clinic {
         font-size: 16px;
-        color: #667eea;
+        color: #6B46C1;
         margin-bottom: 5px;
         font-weight: 600;
     }
 
     .clinic-location {
-        font-size: 13px;
+        font-size: 14px;
         color: #6b7280;
         margin-bottom: 5px;
     }
@@ -168,17 +206,14 @@
         font-size: 14px;
     }
 
-    .detail-icon {
-        font-size: 16px;
-    }
-
     .appointment-notes {
         background: #f9fafb;
-        padding: 10px;
-        border-radius: 8px;
+        padding: 12px;
+        border-radius: 6px;
         margin-bottom: 15px;
         font-size: 14px;
         color: #4b5563;
+        border: 1px solid #e5e7eb;
     }
 
     .appointment-actions {
@@ -190,16 +225,17 @@
     .btn-action {
         flex: 1;
         min-width: 100px;
-        padding: 8px 12px;
+        padding: 10px 14px;
         border-radius: 6px;
         border: none;
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 600;
         cursor: pointer;
         transition: all 0.3s;
         text-align: center;
         text-decoration: none;
         display: inline-block;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .btn-complete {
@@ -221,12 +257,12 @@
     }
 
     .btn-directions {
-        background: #667eea;
+        background: #6B46C1;
         color: white;
     }
 
     .btn-directions:hover {
-        background: #5568d3;
+        background: #5a3ba3;
     }
 
     .empty-state {
@@ -235,27 +271,26 @@
         color: #6b7280;
     }
 
-    .empty-state-icon {
-        font-size: 64px;
-        margin-bottom: 20px;
-    }
-
     .empty-state h3 {
         margin-bottom: 10px;
         color: #374151;
+        font-size: 22px;
     }
 
     .locked-feature {
         text-align: center;
-        padding: 40px 20px;
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        border-radius: 12px;
+        padding: 30px 20px;
+        background: white;
+        border: 2px solid #f59e0b;
+        border-radius: 8px;
         margin-bottom: 30px;
     }
 
     .locked-feature h3 {
         color: #92400e;
         margin-bottom: 10px;
+        font-size: 22px;
+        font-weight: 700;
     }
 
     .locked-feature p {
@@ -264,7 +299,7 @@
     }
 
     .btn-upgrade {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        background: #f59e0b;
         color: white;
         padding: 12px 30px;
         border-radius: 8px;
@@ -272,29 +307,42 @@
         font-weight: 600;
         display: inline-block;
         transition: all 0.3s;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .btn-upgrade:hover {
+        background: #d97706;
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .appointments-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .appointments-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="appointments-header">
-    <h1>📅 My Appointments</h1>
+    <h1>My Appointments</h1>
     <div class="header-actions">
-        <a href="{% url 'find_pet_shops' %}" class="btn btn-secondary">🗺️ Find Pet Shops</a>
+        <a href="{% url 'find_pet_shops' %}" class="btn-secondary">Find Pet Shops</a>
         {% if user.subscription.can_book_appointments %}
-            <a href="{% url 'book_appointment' %}" class="btn btn-primary">➕ Book Appointment</a>
+            <a href="{% url 'book_appointment' %}" class="btn-primary">Book Appointment</a>
         {% endif %}
     </div>
 </div>
 
 {% if not user.subscription.can_book_appointments %}
 <div class="locked-feature">
-    <h3>🔒 Book Appointments - Plus Feature</h3>
+    <h3>Book Appointments - Plus Feature</h3>
     <p>Upgrade to Plus to book and manage appointments for your pets!</p>
     <a href="{% url 'subscription' %}" class="btn-upgrade">Upgrade to Plus</a>
 </div>
@@ -329,51 +377,48 @@
         <div class="appointment-card">
             <div class="appointment-header">
                 <span class="status-badge status-{{ appointment.status }}">
-                    {{ appointment.status_icon }} {{ appointment.get_status_display }}
+                    {{ appointment.get_status_display }}
                 </span>
             </div>
-            <div class="appointment-pet">🐾 {{ appointment.pet.name }}</div>
+            <div class="appointment-pet">{{ appointment.pet.name }}</div>
             {% if appointment.clinic %}
-                <div class="appointment-clinic">🏥 {{ appointment.clinic.name }}</div>
-                <div class="clinic-location">📍 {{ appointment.clinic.full_location }}</div>
+                <div class="appointment-clinic">{{ appointment.clinic.name }}</div>
+                <div class="clinic-location">{{ appointment.clinic.full_location }}</div>
                 {% if appointment.clinic.phone %}
-                <div class="clinic-location">📞 {{ appointment.clinic.phone }}</div>
+                <div class="clinic-location">{{ appointment.clinic.phone }}</div>
                 {% endif %}
             {% else %}
-                <div class="appointment-clinic">🏥 No clinic selected</div>
+                <div class="appointment-clinic">No clinic selected</div>
             {% endif %}
             <div class="appointment-details">
                 <div class="detail-row">
-                    <span class="detail-icon">📅</span>
-                    <span>{{ appointment.date|date:"F d, Y" }}</span>
+                    <span>Date: {{ appointment.date|date:"F d, Y" }}</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-icon">🕐</span>
-                    <span>{{ appointment.time|time:"g:i A" }}</span>
+                    <span>Time: {{ appointment.time|time:"g:i A" }}</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-icon">💉</span>
-                    <span>{{ appointment.get_purpose_display }}</span>
+                    <span>Purpose: {{ appointment.get_purpose_display }}</span>
                 </div>
             </div>
             {% if appointment.notes %}
             <div class="appointment-notes">
-                📝 {{ appointment.notes }}
+                Notes: {{ appointment.notes }}
             </div>
             {% endif %}
             <div class="appointment-actions">
                 {% if appointment.map_url %}
                 <a href="{{ appointment.map_url }}" target="_blank" class="btn-action btn-directions">
-                    🗺️ Directions
+                    Directions
                 </a>
                 {% endif %}
                 <form method="POST" action="{% url 'complete_appointment' appointment.id %}" style="flex: 1;" onsubmit="return confirm('Mark as completed?');">
                     {% csrf_token %}
-                    <button type="submit" class="btn-action btn-complete">✓ Complete</button>
+                    <button type="submit" class="btn-action btn-complete">Complete</button>
                 </form>
                 <form method="POST" action="{% url 'cancel_appointment' appointment.id %}" style="flex: 1;" onsubmit="return confirm('Cancel appointment?');">
                     {% csrf_token %}
-                    <button type="submit" class="btn-action btn-cancel">✗ Cancel</button>
+                    <button type="submit" class="btn-action btn-cancel">Cancel</button>
                 </form>
             </div>
         </div>
@@ -381,11 +426,10 @@
     </div>
     {% else %}
     <div class="empty-state">
-        <div class="empty-state-icon">📅</div>
         <h3>No Upcoming Appointments</h3>
         {% if user.subscription.can_book_appointments %}
         <p>Book your first appointment to get started!</p>
-        <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book Appointment</a>
+        <a href="{% url 'book_appointment' %}" class="btn-primary">Book Appointment</a>
         {% else %}
         <p>Upgrade to Plus to book appointments.</p>
         {% endif %}
@@ -401,39 +445,36 @@
         <div class="appointment-card">
             <div class="appointment-header">
                 <span class="status-badge status-{{ appointment.status }}">
-                    {{ appointment.status_icon }} {{ appointment.get_status_display }}
+                    {{ appointment.get_status_display }}
                 </span>
             </div>
-            <div class="appointment-pet">🐾 {{ appointment.pet.name }}</div>
+            <div class="appointment-pet">{{ appointment.pet.name }}</div>
             {% if appointment.clinic %}
-                <div class="appointment-clinic">🏥 {{ appointment.clinic.name }}</div>
-                <div class="clinic-location">📍 {{ appointment.clinic.full_location }}</div>
+                <div class="appointment-clinic">{{ appointment.clinic.name }}</div>
+                <div class="clinic-location">{{ appointment.clinic.full_location }}</div>
             {% else %}
-                <div class="appointment-clinic">🏥 No clinic selected</div>
+                <div class="appointment-clinic">No clinic selected</div>
             {% endif %}
             <div class="appointment-details">
                 <div class="detail-row">
-                    <span class="detail-icon">📅</span>
-                    <span>{{ appointment.date|date:"F d, Y" }}</span>
+                    <span>Date: {{ appointment.date|date:"F d, Y" }}</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-icon">🕐</span>
-                    <span>{{ appointment.time|time:"g:i A" }}</span>
+                    <span>Time: {{ appointment.time|time:"g:i A" }}</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-icon">💉</span>
-                    <span>{{ appointment.get_purpose_display }}</span>
+                    <span>Purpose: {{ appointment.get_purpose_display }}</span>
                 </div>
             </div>
             {% if appointment.notes %}
             <div class="appointment-notes">
-                📝 {{ appointment.notes }}
+                Notes: {{ appointment.notes }}
             </div>
             {% endif %}
             {% if appointment.map_url %}
             <div class="appointment-actions">
                 <a href="{{ appointment.map_url }}" target="_blank" class="btn-action btn-directions" style="flex: 2;">
-                    🗺️ View Location
+                    View Location
                 </a>
             </div>
             {% endif %}
@@ -442,7 +483,6 @@
     </div>
     {% else %}
     <div class="empty-state">
-        <div class="empty-state-icon">📋</div>
         <h3>No Past Appointments</h3>
         <p>Your appointment history will appear here.</p>
     </div>
@@ -457,56 +497,53 @@
         <div class="appointment-card">
             <div class="appointment-header">
                 <span class="status-badge status-{{ appointment.status }}">
-                    {{ appointment.status_icon }} {{ appointment.get_status_display }}
+                    {{ appointment.get_status_display }}
                 </span>
             </div>
-            <div class="appointment-pet">🐾 {{ appointment.pet.name }}</div>
+            <div class="appointment-pet">{{ appointment.pet.name }}</div>
             {% if appointment.clinic %}
-                <div class="appointment-clinic">🏥 {{ appointment.clinic.name }}</div>
-                <div class="clinic-location">📍 {{ appointment.clinic.full_location }}</div>
+                <div class="appointment-clinic">{{ appointment.clinic.name }}</div>
+                <div class="clinic-location">{{ appointment.clinic.full_location }}</div>
             {% else %}
-                <div class="appointment-clinic">🏥 No clinic selected</div>
+                <div class="appointment-clinic">No clinic selected</div>
             {% endif %}
             <div class="appointment-details">
                 <div class="detail-row">
-                    <span class="detail-icon">📅</span>
-                    <span>{{ appointment.date|date:"F d, Y" }}</span>
+                    <span>Date: {{ appointment.date|date:"F d, Y" }}</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-icon">🕐</span>
-                    <span>{{ appointment.time|time:"g:i A" }}</span>
+                    <span>Time: {{ appointment.time|time:"g:i A" }}</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-icon">💉</span>
-                    <span>{{ appointment.get_purpose_display }}</span>
+                    <span>Purpose: {{ appointment.get_purpose_display }}</span>
                 </div>
             </div>
             {% if appointment.notes %}
             <div class="appointment-notes">
-                📝 {{ appointment.notes }}
+                Notes: {{ appointment.notes }}
             </div>
             {% endif %}
             {% if appointment.is_upcoming %}
             <div class="appointment-actions">
                 {% if appointment.map_url %}
                 <a href="{{ appointment.map_url }}" target="_blank" class="btn-action btn-directions">
-                    🗺️ Directions
+                    Directions
                 </a>
                 {% endif %}
                 <form method="POST" action="{% url 'complete_appointment' appointment.id %}" style="flex: 1;" onsubmit="return confirm('Mark as completed?');">
                     {% csrf_token %}
-                    <button type="submit" class="btn-action btn-complete">✓ Complete</button>
+                    <button type="submit" class="btn-action btn-complete">Complete</button>
                 </form>
                 <form method="POST" action="{% url 'cancel_appointment' appointment.id %}" style="flex: 1;" onsubmit="return confirm('Cancel appointment?');">
                     {% csrf_token %}
-                    <button type="submit" class="btn-action btn-cancel">✗ Cancel</button>
+                    <button type="submit" class="btn-action btn-cancel">Cancel</button>
                 </form>
             </div>
             {% else %}
             {% if appointment.map_url %}
             <div class="appointment-actions">
                 <a href="{{ appointment.map_url }}" target="_blank" class="btn-action btn-directions" style="flex: 2;">
-                    🗺️ View Location
+                    View Location
                 </a>
             </div>
             {% endif %}
@@ -516,11 +553,10 @@
     </div>
     {% else %}
     <div class="empty-state">
-        <div class="empty-state-icon">📅</div>
         <h3>No Appointments Yet</h3>
         {% if user.subscription.can_book_appointments %}
         <p>Book your first appointment to get started!</p>
-        <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book Appointment</a>
+        <a href="{% url 'book_appointment' %}" class="btn-primary">Book Appointment</a>
         {% else %}
         <p>Upgrade to Plus to book appointments.</p>
         {% endif %}

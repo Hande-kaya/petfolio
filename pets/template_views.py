@@ -168,7 +168,7 @@ def edit_pet_view(request, pet_id):
         return redirect('profile')
 
     context = {'pet': pet}
-    return render(request, 'edit_pet_HASTI.html', context)
+    return render(request, 'edit_pet.html', context)
 
 
 @login_required

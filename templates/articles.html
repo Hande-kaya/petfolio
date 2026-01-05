@@ -1,0 +1,130 @@
+{% extends 'base_public.html' %}
+{% load static %}
+
+{% block title %}Articles - PetFolio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<link rel="stylesheet" href="{% static 'css/articles.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="articles-main">
+        <img src="{% static 'images/Articles_Main_Picture.png' %}" alt="Articles">
+        <h1>Welcome To Articles!</h1>
+    </div>
+    <div class="articles-desc">
+        <p>Our Articles section is a space where you can find helpful tips, caring guides, and valuable information about pets. While making sure your pet is well cared for, you can also explore new topics, learn useful details, and understand your pet's needs better. These articles are here to support you in giving your pet a healthier, happier, and more balanced life.</p>
+    </div>
+</section>
+
+<main class="articles-grid">
+    <a href="{% url 'article_mental_health' %}" class="card" data-aos="fade-right">
+        <div class="card-img">
+            <img src="{% static 'images/dog-and-woman.jpg' %}" alt="article1">
+        </div>
+        <div class="card-content">
+            <h3>How Pets Affect Mental Health?</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_cats_vs_dogs' %}" class="card" data-aos="fade-left">
+        <div class="card-img">
+            <img src="{% static 'images/cat-or-dog.jpg' %}" alt="article2">
+        </div>
+        <div class="card-content">
+            <h3>Do Cats Really Love You Less Than Dogs?</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_checkups' %}" class="card" data-aos="fade-right">
+        <div class="card-img">
+            <img src="{% static 'images/health-check.jpg' %}" alt="article3">
+        </div>
+        <div class="card-content">
+            <h3>The Importance of Regular Check-ups for Pet Health</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_heart_health' %}" class="card" data-aos="fade-left">
+        <div class="card-img">
+            <img src="{% static 'images/doctor-dog.jpg' %}" alt="article4">
+        </div>
+        <div class="card-content">
+            <h3>Heart Health in Pets: Recognizing Early Signs of Heart Disease</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_playing' %}" class="card" data-aos="fade-right">
+        <div class="card-img">
+            <img src="{% static 'images/cat-play.jpg' %}" alt="article5">
+        </div>
+        <div class="card-content">
+            <h3>4 Reasons Why Playing with Your Pet is Important</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_vaccinations' %}" class="card" data-aos="fade-left">
+        <div class="card-img">
+            <img src="{% static 'images/cat-vaccine.jpg' %}" alt="article6">
+        </div>
+        <div class="card-content">
+            <h3>Protecting Your Furry Friends: The Essential Role of Vaccinations in Pet Health</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_pet_food' %}" class="card" data-aos="fade-right">
+        <div class="card-img">
+            <img src="{% static 'images/cat-choose-food.jpg' %}" alt="article7">
+        </div>
+        <div class="card-content">
+            <h3>How to Choose the Best Food for Your Pet</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_cat_litter' %}" class="card" data-aos="fade-left">
+        <div class="card-img">
+            <img src="{% static 'images/cat-litter.jpg' %}" alt="article8">
+        </div>
+        <div class="card-content">
+            <h3>The Ultimate Guide to Cat Litter</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_neutering' %}" class="card" data-aos="fade-right">
+        <div class="card-img">
+            <img src="{% static 'images/cat-neutering-surgery.jpg' %}" alt="article9">
+        </div>
+        <div class="card-content">
+            <h3>Neutering Your Cat</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+
+    <a href="{% url 'article_shedding' %}" class="card" data-aos="fade-left">
+        <div class="card-img">
+            <img src="{% static 'images/brushing_golden.jpg' %}" alt="article10">
+        </div>
+        <div class="card-content">
+            <h3>Understanding Your Pet's Shedding Cycle</h3>
+            <p class="publish-date">by PetFolio on December 2025</p>
+        </div>
+    </a>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+{% endblock %}

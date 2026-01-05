@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'base_profile.html' %}
 
 {% block title %}Find Pet Shops & Vets - Petfolio{% endblock %}
 
@@ -6,25 +6,30 @@
 <!-- Leaflet CSS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
-    .finder-container {
-        max-width: 1400px;
-        margin: 0 auto;
-    }
-
     .page-header {
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e5e7eb;
     }
 
     .page-header h1 {
         color: #1f2937;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .page-header p {
+        color: #6b7280;
+        font-size: 15px;
     }
 
     .search-controls {
-        background: #f9fafb;
+        background: white;
         padding: 20px;
-        border-radius: 12px;
+        border-radius: 8px;
         margin-bottom: 20px;
+        border: 2px solid #e5e7eb;
     }
 
     .control-row {
@@ -41,7 +46,7 @@
     .control-group label {
         display: block;
         margin-bottom: 5px;
-        font-weight: 500;
+        font-weight: 600;
         color: #374151;
         font-size: 14px;
     }
@@ -50,9 +55,28 @@
     .control-group select {
         width: 100%;
         padding: 10px;
-        border: 1px solid #d1d5db;
+        border: 2px solid #d1d5db;
         border-radius: 8px;
         font-size: 14px;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .btn-search {
+        padding: 10px 24px;
+        background: #6B46C1;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .btn-search:hover {
+        background: #5a3ba3;
+        transform: translateY(-2px);
     }
 
     .filter-chips {
@@ -61,107 +85,116 @@
     }
 
     .chip {
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-size: 13px;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 14px;
         cursor: pointer;
         transition: all 0.3s;
         border: 2px solid #e5e7eb;
         background: white;
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .chip.active {
-        background: #667eea;
+        background: #6B46C1;
         color: white;
-        border-color: #667eea;
+        border-color: #6B46C1;
+    }
+
+    .chip:hover {
+        border-color: #6B46C1;
     }
 
     .map-and-results {
         display: grid;
-        grid-template-columns: 1fr 400px;
+        grid-template-columns: 1fr 380px;
         gap: 20px;
-        height: 600px;
+        height: 550px;
     }
 
     #map {
         width: 100%;
         height: 100%;
-        border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        border: 2px solid #e5e7eb;
     }
 
     .results-panel {
         background: white;
-        border-radius: 12px;
+        border-radius: 8px;
         padding: 20px;
         overflow-y: auto;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border: 2px solid #e5e7eb;
     }
 
     .results-header {
         margin-bottom: 15px;
-        font-weight: 600;
+        font-weight: 700;
         color: #1f2937;
+        font-size: 16px;
     }
 
     .place-card {
-        background: #f9fafb;
+        background: white;
         padding: 15px;
         border-radius: 8px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         cursor: pointer;
         transition: all 0.3s;
-        border: 2px solid transparent;
+        border: 2px solid #e5e7eb;
     }
 
     .place-card:hover {
-        background: #ede9fe;
-        border-color: #667eea;
+        border-color: #6B46C1;
+        box-shadow: 0 2px 8px rgba(107, 70, 193, 0.2);
     }
 
     .place-card.selected {
-        background: #ede9fe;
-        border-color: #667eea;
+        border-color: #6B46C1;
+        background: #f5f3ff;
     }
 
     .place-name {
-        font-weight: 600;
+        font-weight: 700;
         color: #1f2937;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
+        font-size: 16px;
     }
 
     .place-address {
-        font-size: 13px;
+        font-size: 14px;
         color: #6b7280;
         margin-bottom: 5px;
     }
 
     .place-type {
         display: inline-block;
-        padding: 3px 10px;
-        background: #667eea;
+        padding: 4px 12px;
+        background: #6B46C1;
         color: white;
-        border-radius: 12px;
-        font-size: 11px;
-        margin-top: 5px;
+        border-radius: 6px;
+        font-size: 12px;
+        margin-top: 8px;
+        font-weight: 600;
     }
 
     .place-actions {
         display: flex;
         gap: 10px;
-        margin-top: 10px;
+        margin-top: 12px;
     }
 
     .btn-small {
-        padding: 6px 14px;
-        font-size: 12px;
+        padding: 8px 16px;
+        font-size: 13px;
         border-radius: 6px;
         text-decoration: none;
         display: inline-block;
         transition: all 0.3s;
         border: none;
         cursor: pointer;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
     }
 
     .btn-directions {
@@ -174,12 +207,12 @@
     }
 
     .btn-book {
-        background: #667eea;
+        background: #6B46C1;
         color: white;
     }
 
     .btn-book:hover {
-        background: #5568d3;
+        background: #5a3ba3;
     }
 
     .no-results {
@@ -187,46 +220,59 @@
         padding: 40px 20px;
         color: #6b7280;
     }
+
+    @media (max-width: 1024px) {
+        .map-and-results {
+            grid-template-columns: 1fr;
+            height: auto;
+        }
+
+        #map {
+            height: 400px;
+        }
+
+        .results-panel {
+            max-height: 400px;
+        }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="finder-container">
-    <div class="page-header">
-        <h1>🗺️ Find Pet Shops & Vets Near You</h1>
-        <p>Discover nearby veterinary clinics and pet shops in Turkey</p>
+<div class="page-header">
+    <h1>Find Pet Shops & Vets Near You</h1>
+    <p>Discover nearby veterinary clinics and pet shops in Turkey</p>
+</div>
+
+<div class="search-controls">
+    <div class="control-row">
+        <div class="control-group">
+            <label>Province (Il)</label>
+            <input type="text" id="searchIl" placeholder="e.g., Istanbul" />
+        </div>
+        <div class="control-group">
+            <label>District (Ilce)</label>
+            <input type="text" id="searchIlce" placeholder="e.g., Besiktas" />
+        </div>
+        <button class="btn-search" onclick="searchClinics()">Search</button>
     </div>
 
-    <div class="search-controls">
-        <div class="control-row">
-            <div class="control-group">
-                <label>İl (Province)</label>
-                <input type="text" id="searchIl" placeholder="e.g., İstanbul" />
-            </div>
-            <div class="control-group">
-                <label>İlçe (District)</label>
-                <input type="text" id="searchIlce" placeholder="e.g., Beşiktaş" />
-            </div>
-            <button class="btn btn-primary" onclick="searchClinics()">🔍 Search</button>
-        </div>
-        
-        <div class="filter-chips">
-            <div class="chip active" data-type="all" onclick="filterByType('all')">All</div>
-            <div class="chip" data-type="vet" onclick="filterByType('vet')">🏥 Vets</div>
-            <div class="chip" data-type="petshop" onclick="filterByType('petshop')">🐾 Pet Shops</div>
-            <div class="chip" data-type="both" onclick="filterByType('both')">🏥🐾 Both</div>
-        </div>
+    <div class="filter-chips">
+        <div class="chip active" data-type="all" onclick="filterByType('all')">All</div>
+        <div class="chip" data-type="vet" onclick="filterByType('vet')">Vets</div>
+        <div class="chip" data-type="petshop" onclick="filterByType('petshop')">Pet Shops</div>
+        <div class="chip" data-type="both" onclick="filterByType('both')">Both</div>
     </div>
+</div>
 
-    <div class="map-and-results">
-        <div id="map"></div>
-        
-        <div class="results-panel">
-            <div class="results-header" id="resultsCount">All Clinics</div>
-            <div id="results">
-                <div class="no-results">
-                    Use filters above to search for clinics
-                </div>
+<div class="map-and-results">
+    <div id="map"></div>
+
+    <div class="results-panel">
+        <div class="results-header" id="resultsCount">All Clinics</div>
+        <div id="results">
+            <div class="no-results">
+                Use filters above to search for clinics
             </div>
         </div>
     </div>
@@ -240,26 +286,21 @@
 <script>
     let map;
     let markers = [];
-    let allClinics = {% if clinics %}true{% else %}false{% endif %}; // ✅ FIXED
+    let currentFilter = 'all';
     let clinicsData = [];
 
-    // Initialize map
     function initMap() {
-        // Center on Istanbul by default
         map = L.map('map').setView([41.0082, 28.9784], 11);
 
-        // Add OpenStreetMap tiles (FREE!)
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '© OpenStreetMap contributors',
             maxZoom: 19
         }).addTo(map);
 
-        // Load all clinics
         loadAllClinics();
     }
 
     function loadAllClinics() {
-        // Clinics from Django template
         clinicsData = [
             {% for clinic in clinics %}
             {
@@ -283,7 +324,6 @@
         const il = document.getElementById('searchIl').value;
         const ilce = document.getElementById('searchIlce').value;
 
-        // AJAX search
         fetch(`/api/search-clinics/?il=${encodeURIComponent(il)}&ilce=${encodeURIComponent(ilce)}&type=${currentFilter}`)
             .then(response => response.json())
             .then(data => {
@@ -294,14 +334,12 @@
 
     function filterByType(type) {
         currentFilter = type;
-        
-        // Update active chip
+
         document.querySelectorAll('.chip').forEach(chip => {
             chip.classList.remove('active');
         });
         document.querySelector(`[data-type="${type}"]`).classList.add('active');
 
-        // Filter clinics
         if (type === 'all') {
             displayClinics(clinicsData);
         } else {
@@ -311,7 +349,6 @@
     }
 
     function displayClinics(clinics) {
-        // Clear existing markers
         markers.forEach(marker => map.removeLayer(marker));
         markers = [];
 
@@ -327,53 +364,48 @@
         resultsCount.textContent = `${clinics.length} Clinics Found`;
         resultsDiv.innerHTML = '';
 
-        // Add markers and cards
         clinics.forEach(clinic => {
-            // Add marker to map
-            const markerColor = clinic.type === 'vet' ? 'blue' : clinic.type === 'petshop' ? 'green' : 'red';
             const marker = L.marker([clinic.latitude, clinic.longitude]).addTo(map);
-            
+
             marker.bindPopup(`
                 <strong>${clinic.name}</strong><br>
                 ${clinic.location}<br>
-                ${clinic.phone ? '📞 ' + clinic.phone : ''}
+                ${clinic.phone ? clinic.phone : ''}
             `);
-            
+
             marker.on('click', () => {
                 selectClinic(clinic.id);
             });
-            
+
             markers.push(marker);
 
-            // Add card to results
             const card = document.createElement('div');
             card.className = 'place-card';
             card.id = `clinic-${clinic.id}`;
             card.onclick = () => selectClinic(clinic.id);
-            
+
             card.innerHTML = `
-                <div class="place-name">🏥 ${clinic.name}</div>
-                <div class="place-address">📍 ${clinic.location}</div>
-                ${clinic.phone ? `<div class="place-address">📞 ${clinic.phone}</div>` : ''}
+                <div class="place-name">${clinic.name}</div>
+                <div class="place-address">${clinic.location}</div>
+                ${clinic.phone ? `<div class="place-address">${clinic.phone}</div>` : ''}
                 <span class="place-type">${clinic.typeDisplay}</span>
                 <div class="place-actions">
-                    <a href="https://www.openstreetmap.org/?mlat=${clinic.latitude}&mlon=${clinic.longitude}#map=16/${clinic.latitude}/${clinic.longitude}" 
-                       target="_blank" 
+                    <a href="https://www.openstreetmap.org/?mlat=${clinic.latitude}&mlon=${clinic.longitude}#map=16/${clinic.latitude}/${clinic.longitude}"
+                       target="_blank"
                        class="btn-small btn-directions">
-                        🗺️ Directions
+                        Directions
                     </a>
                     {% if user.subscription.can_book_appointments %}
                     <a href="/appointments/book/?clinic_id=${clinic.id}" class="btn-small btn-book">
-                        📅 Book
+                        Book
                     </a>
                     {% endif %}
                 </div>
             `;
-            
+
             resultsDiv.appendChild(card);
         });
 
-        // Fit map to show all markers
         if (markers.length > 0) {
             const group = L.featureGroup(markers);
             map.fitBounds(group.getBounds().pad(0.1));
@@ -381,26 +413,22 @@
     }
 
     function selectClinic(clinicId) {
-        // Remove previous selection
         document.querySelectorAll('.place-card').forEach(card => {
             card.classList.remove('selected');
         });
 
-        // Mark as selected
         const card = document.getElementById(`clinic-${clinicId}`);
         if (card) {
             card.classList.add('selected');
             card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        // Find and open marker popup
         const clinic = clinicsData.find(c => c.id === clinicId);
         if (clinic) {
             map.setView([clinic.latitude, clinic.longitude], 15);
         }
     }
 
-    // Initialize map when page loads
     window.onload = initMap;
 </script>
 {% endblock %}

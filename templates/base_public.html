@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PetFolio{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/public.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="{% static 'images/petFolio_Logo.png' %}" alt="PetFolio">
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{% url 'home' %}">
+                        <img src="{% static 'images/Home_Icon.png' %}" class="icon">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'about_us' %}">
+                        <img src="{% static 'images/About_Us_Icon.png' %}" class="icon">
+                        About Us
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'articles' %}">
+                        <img src="{% static 'images/Articles_icon.png' %}" class="icon">
+                        Articles
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+                <li>
+                    <a href="{% url 'profile' %}">
+                        <img src="{% static 'images/petProfile_icon.png' %}" class="icon">
+                        Pet Profile
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+            {% if user.is_authenticated %}
+                <button class="bttn" onclick="window.location.href='{% url 'profile' %}'">
+                    <img src="{% static 'images/LogIn_SignIn_Icon.png' %}" class="icon">
+                    Welcome, {{ user.username }}!
+                </button>
+            {% else %}
+                <button class="bttn" onclick="window.location.href='{% url 'login' %}'">
+                    <img src="{% static 'images/LogIn_SignIn_Icon.png' %}" class="icon">
+                    Log In | Sign Up
+                </button>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        <!-- Each page puts its content here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <img src="{% static 'images/petFolio_Logo.png' %}" alt="PetFolio">
+                <h4>PetFolio, your trusted companion for pet health, guidance, and everyday care.
+                    We help you stay connected with your pet's needs.</h4>
+            </div>
+            <div class="footer-right">
+                <h1>Contact Us</h1>
+                <h3>Mail: info@petfolio.com</h3>
+                <h3>Phone Number: +90 123 456 78 90</h3>
+                <div class="social-links">
+                    <a href="#"><img src="{% static 'images/instagram.png' %}">Instagram</a>
+                    <a href="#"><img src="{% static 'images/facebook.png' %}">Facebook</a>
+                    <a href="#"><img src="{% static 'images/x.png' %}">Twitter/X</a>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <h1>Legal</h1>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PetFolio – All rights reserved.</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

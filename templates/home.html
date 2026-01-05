@@ -1,0 +1,44 @@
+{% extends 'base_public.html' %}
+{% load static %}
+
+{% block title %}Home - PetFolio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="home-main">
+    <div class="mainphoto">
+        <img class="front" src="{% static 'images/home_photo.png' %}" alt="Pet">
+        <img class="back" src="{% static 'images/home_photo_back.png' %}" alt="Background">
+    </div>
+    <div class="maintext">
+        <h1>PetFolio: Health, care, and guidance for your beloved companion – all in one place.</h1>
+        <p>Tired of trying to keep track of every little thing about your pet? With PetFolio, you don't have to stress about forgetting, missing, or losing anything anymore. It's a space made to bring you peace, clarity, and a bit of warmth in the middle of everyday chaos. A place where you and your little companion feel understood and supported.</p>
+    </div>
+</div>
+
+<div class="featureP">
+    <p>Features our team has carefully crafted for you,</p>
+</div>
+
+<div class="feature-boxes">
+    <div class="feature">
+        <h1><img src="{% static 'images/Orang_Paw.png' %}">A Special Place for Your Pet<img src="{% static 'images/Orang_Paw.png' %}"></h1>
+        <p>Create a dedicated profile for your pet and keep everything about them in one place. From basic details to personal notes, PetFolio helps you organize your pet's life digitally. It's a simple way to store memories, routines, and important information together.</p>
+    </div>
+    <div class="feature">
+        <h1><img src="{% static 'images/Orang_Paw.png' %}">Easy Care & Health Tracking<img src="{% static 'images/Orang_Paw.png' %}"></h1>
+        <p>Plan vaccinations, monthly check-ups, and regular care with the built-in calendar. Set reminders so you never miss important dates or routines. PetFolio supports you in staying consistent with your pet's health and well-being.</p>
+    </div>
+    <div class="feature">
+        <h1><img src="{% static 'images/Orang_Paw.png' %}">Designed with Love for Pet Owners<img src="{% static 'images/Orang_Paw.png' %}"></h1>
+        <p>PetFolio is created with love and care for people who truly care about their pets. It focuses on simplicity, comfort, and everyday needs. Everything is designed to support your bond with your pet, not clinical systems.</p>
+    </div>
+</div>
+
+<div class="featureEnd">
+    <p>And many more! <a href="{% url 'login' %}">Log In | Sign Up</a> to find out!</p>
+</div>
+{% endblock %}

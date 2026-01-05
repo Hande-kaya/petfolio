@@ -5,13 +5,82 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9cc0fced-ca75-45c8-a378-8b9c7fdd727a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/static/css/dashboard.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/images/user_profile_background.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/base_profile.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/subscription.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/guinea-pig.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/home_photo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/pet-bird.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/about_us.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/article_override.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/articles.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/home.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/public.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/Articles_Main_Picture.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/Orang_Paw.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/bearded_dragon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/brushing_golden.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/cat-choose-food.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/cat-litter.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/cat-neutering-surgery.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/cat-or-dog.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/cat-play.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/cat-vaccine.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/coding_cat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/doctor-dog.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/dog-and-woman.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/guinea-pig.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/health-check.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/home_photo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/home_photo_back.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/pet-bird.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images/petProfile_icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/About_Us_Icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/Articles_icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/Home_Icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/LogIn_SignIn_Icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/asi.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/catdog.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/catfood.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/catlitter.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/checkup.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/facebook.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/heart.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/instagram.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/kedoo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/kisir.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/kopkeeee.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/mental.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/petFolio_Logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/petProfile_icon (1).png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/play.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/tuydokenkopek.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/images_article/x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/about_us.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_cat_litter.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_cats_vs_dogs.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_checkups.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_heart_health.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_mental_health.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_neutering.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_pet_food.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_playing.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_shedding.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/article_vaccinations.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/articles.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/base_article.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/base_public.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/home.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/profile.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/petfolio/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/petfolio/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pets/template_views.py" beforeDir="false" afterPath="$PROJECT_DIR$/pets/template_views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/dashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/dashboard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/petFolio_Logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/static/images/petFolio_Logo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/appointments.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/appointments.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base_backup.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/base_profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base_profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/book_appointment.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/book_appointment.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/edit_pet.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/edit_pet.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/find_pet_shops_osm.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/find_pet_shops_osm.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/subscription.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/subscription.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,12 +127,15 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "D:/Projects/Petfolio/static/images"
+    "last_opened_file_path": "D:/Projects/Petfolio/static/images_article"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Projects\Petfolio\static\images_article" />
+      <recent name="D:\Projects\Petfolio\static" />
       <recent name="D:\Projects\Petfolio\static\images" />
+      <recent name="D:\Projects\Petfolio\images" />
       <recent name="D:\Projects\Petfolio\templates\login" />
     </key>
   </component>
