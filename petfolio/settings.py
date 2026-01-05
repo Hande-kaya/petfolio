@@ -9,11 +9,13 @@ SECRET_KEY = 'django-insecure-petfolio-1234567890-super-secret-key'
 DEBUG = True
 
 
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = [
+    "petfolio-production.up.railway.app",
+    ".railway.app",
+    "localhost",
+    "127.0.0.1",
+]
 
-# fallback for local dev (only if env var is missing)
-if not ALLOWED_HOSTS:
-    ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".railway.app"]
 
 # Applications
 INSTALLED_APPS = [
