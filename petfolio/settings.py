@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import timedelta
+import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -7,12 +8,8 @@ SECRET_KEY = 'django-insecure-petfolio-1234567890-super-secret-key'
 
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    "petfolio-production.up.railway.app",
-    ".railway.app",
-    "localhost",
-    "127.0.0.1",
-]
+
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 
 # Applications
