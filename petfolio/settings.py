@@ -6,7 +6,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-petfolio-1234567890-super-secret-key'
 
-DEBUG = True
+#DEBUG = True
+DEBUG = os.getenv("DEBUG", "0") == "1"
 
 
 ALLOWED_HOSTS = [
@@ -15,6 +16,13 @@ ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
 ]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://petfolio-production.up.railway.app",
+]
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 
 
 # Applications
