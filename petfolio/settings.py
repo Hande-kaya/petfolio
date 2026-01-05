@@ -11,6 +11,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
+# fallback for local dev (only if env var is missing)
+if not ALLOWED_HOSTS:
+    ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".railway.app"]
 
 # Applications
 INSTALLED_APPS = [
