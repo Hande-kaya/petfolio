@@ -1,0 +1,119 @@
+/* Articles Hero Section */
+.articles-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1300px;
+    width: 90%;
+    margin: 40px auto 0;
+    gap: clamp(20px, 5vw, 60px);
+    flex-wrap: wrap;
+}
+
+.articles-main h1 {
+    font-size: clamp(40px, 5vw, 70px);
+    color: #3b3b3b;
+    margin: 0;
+    font-weight: 700;
+}
+
+.articles-main img {
+    width: clamp(200px, 30%, 500px);
+    height: auto;
+    object-fit: contain;
+}
+
+.articles-desc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1000px;
+    width: 90%;
+    margin: 40px auto 60px;
+    gap: clamp(20px, 5vw, 60px);
+    font-size: clamp(18px, 2vw, 26px);
+    text-align: center;
+    font-weight: 500;
+    flex-wrap: wrap;
+    color: #333;
+}
+
+/* Articles Grid */
+.articles-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 1000px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.card-img {
+    width: 420px;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.05);
+}
+
+.card-content h3 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #1f1f1f;
+    font-weight: 700;
+}
+
+.publish-date {
+    font-size: 15px;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+    .card {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .card-img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .card-content h3 {
+        font-size: 24px;
+    }
+}
